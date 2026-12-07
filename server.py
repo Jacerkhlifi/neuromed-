@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 import joblib
 import pandas as pd
 import uvicorn
-from fastapi import Depends, FastAPI, File, HTTPException, Request, Response, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -126,6 +126,7 @@ def reload_model_caches() -> None:
 async def lifespan(_app: FastAPI):
     auth_service.init_db()
     threading.Thread(target=reload_model_caches, daemon=True).start()
+    model_admin.start_loop_scheduler(on_complete=reload_model_caches)
     yield
 
 
@@ -426,6 +427,27 @@ def create_result(body: DiagnosticResultCreateRequest, user: dict = Depends(requ
     return {"result": result}
 
 
+@app.patch("/results/{result_id}/feedback")
+def confirm_result_feedback(
+    result_id: int,
+    payload: dict,
+    user: dict = Depends(require_csrf_clinician_or_admin),
+):
+    raw_label = payload.get("confirmed_label")
+    if raw_label not in (0, 1):
+        raise HTTPException(422, "confirmed_label doit être 0 ou 1.")
+    note = payload.get("clinical_note")
+    updated = auth_service.confirm_diagnostic_feedback(
+        result_id,
+        int(raw_label),
+        user,
+        clinical_note=str(note) if note is not None else None,
+    )
+    if not updated:
+        raise HTTPException(404, "Dossier introuvable.")
+    return {"result": updated, "feedback_counts": auth_service.get_feedback_counts()}
+
+
 @app.get("/reports")
 def list_reports(_user: dict = Depends(require_admin)):
     return {
@@ -578,6 +600,7 @@ def admin_overview(_admin: dict = Depends(require_admin)):
     return {
         "models": model_admin.build_model_diagnostics(),
         "training": model_admin.get_training_state(),
+        "loop": model_admin.get_loop_status(),
         "strategies": [
             {"id": k, "label": v}
             for k, v in model_admin.train_all.STRATEGIES.items()
@@ -585,6 +608,71 @@ def admin_overview(_admin: dict = Depends(require_admin)):
         "telemetry": auth_service.get_telemetry_summary(),
         "users": auth_service.list_users(),
     }
+
+
+@app.get("/admin/loop")
+def admin_loop_status(_admin: dict = Depends(require_admin)):
+    return model_admin.get_loop_status()
+
+
+@app.post("/admin/loop/config")
+def admin_update_loop(payload: dict, _admin: dict = Depends(require_csrf_admin)):
+    try:
+        return model_admin.update_loop_settings(payload)
+    except (ValueError, TypeError) as err:
+        raise HTTPException(422, str(err)) from err
+
+
+@app.post("/admin/loop/run", status_code=202)
+def admin_run_loop_now(payload: dict, _admin: dict = Depends(require_csrf_admin)):
+    try:
+        state = model_admin.run_loop_cycle(
+            target=payload.get("target") or "all",
+            strategy=payload.get("strategy") or "auto",
+            trigger="manual_loop",
+            on_complete=reload_model_caches,
+        )
+        return {"training": state}
+    except ValueError as err:
+        raise HTTPException(422, str(err)) from err
+    except RuntimeError as err:
+        raise HTTPException(409, str(err)) from err
+
+
+@app.post("/admin/feedback/sample", status_code=201)
+def admin_add_feedback_sample(payload: dict, admin: dict = Depends(require_csrf_admin)):
+    disease = str(payload.get("disease") or "")
+    if disease not in DISEASES:
+        raise HTTPException(422, f"Maladie inconnue : {disease}")
+    features = payload.get("features")
+    label = payload.get("label")
+    if not isinstance(features, dict) or not features or label not in (0, 1):
+        raise HTTPException(422, "Fournissez 'features' (dict) et 'label' (0 ou 1).")
+    inserted = auth_service.ingest_training_samples(
+        disease,
+        [{"features": features, "label": int(label)}],
+        source="manual",
+        added_by=admin["full_name"],
+    )
+    return {"inserted": inserted, "loop": model_admin.get_loop_status()}
+
+
+@app.post("/admin/feedback/upload-csv", status_code=201)
+async def admin_upload_feedback_csv(
+    disease: str = Form(...),
+    file: UploadFile = File(...),
+    admin: dict = Depends(require_csrf_admin),
+):
+    raw_bytes = await file.read()
+    if not raw_bytes or len(raw_bytes) > 15 * 1024 * 1024:
+        raise HTTPException(400, "Fichier CSV vide ou trop volumineux (max 15 Mo).")
+    try:
+        res = model_admin.ingest_csv_feedback(disease, raw_bytes, added_by=admin["full_name"])
+    except ValueError as err:
+        raise HTTPException(422, str(err)) from err
+    except Exception as err:
+        raise HTTPException(400, f"CSV invalide : {err}") from err
+    return {**res, "loop": model_admin.get_loop_status()}
 
 
 @app.post("/admin/models/verify")
@@ -721,6 +809,7 @@ async def predict_skin_image(
         "severity": subtype_info["severity"],
         "top_subtypes": top_subtypes,
         "image_summary": image_summary,
+        "extracted_features": {col: round(float(frame[col].iloc[0]), 6) for col in features},
         "top_factors": top_factors,
         "summary": (
             f"Analyse dermatoscopique ({image_summary['width']}×{image_summary['height']} px) · "

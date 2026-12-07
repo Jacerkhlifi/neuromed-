@@ -5,6 +5,8 @@
   "selected_strategy_label": "Dagging (Disjoint Folds)",
   "decision_threshold": 0.5,
   "dataset_rows_after_cleaning": 302,
+  "base_rows": 302,
+  "feedback_rows": 0,
   "train_rows": 241,
   "test_rows": 61,
   "paper_models_count": 15,
@@ -593,5 +595,11 @@
       "feature": "slope",
       "weight": 0.0
     }
-  ]
+  ],
+  "loop_evaluation": {
+    "promoted": true,
+    "delta_auc": 0.0,
+    "feedback_rows": 0,
+    "notes": "Mod\u00e8le mis \u00e0 jour avec succ\u00e8s."
+  }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  CheckCircle2,
   Download,
   Eye,
   Printer,
@@ -8,7 +9,12 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { clearPatientHistory, fetchDiagnosticResults, getPatientHistory } from '../services/api';
+import {
+  clearPatientHistory,
+  confirmDiagnosticFeedback,
+  fetchDiagnosticResults,
+  getPatientHistory,
+} from '../services/api';
 
 export default function PatientsHistoryPage() {
   const [localRecords, setLocalRecords] = useState(() => getPatientHistory());
@@ -17,6 +23,8 @@ export default function PatientsHistoryPage() {
   const [moduleFilter, setModuleFilter] = useState('Tous');
   const [riskFilter, setRiskFilter] = useState('Tous');
   const [selected, setSelected] = useState(null);
+  const [confirming, setConfirming] = useState(false);
+  const [feedbackBanner, setFeedbackBanner] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -25,6 +33,7 @@ export default function PatientsHistoryPage() {
       setServerRecords(
         list.map((item) => ({
           id: item.record_code,
+          serverId: item.id,
           patientName: item.patient_name,
           module: item.disease_label,
           date: item.created_at?.slice(0, 16).replace('T', ' ') || '',
@@ -34,6 +43,8 @@ export default function PatientsHistoryPage() {
           source: item.source,
           summary: item.clinical_note || `Enregistré par ${item.created_by_name}`,
           inputs: item.inputs || {},
+          confirmedLabel: item.confirmed_label,
+          confirmedBy: item.confirmed_by || '',
         }))
       );
     });
@@ -41,6 +52,41 @@ export default function PatientsHistoryPage() {
       active = false;
     };
   }, []);
+
+  async function handleConfirmOutcome(record, label) {
+    if (!record?.serverId) return;
+    setConfirming(true);
+    setFeedbackBanner('');
+    try {
+      const res = await confirmDiagnosticFeedback(record.serverId, label);
+      const updated = res.result;
+      setServerRecords((prev) =>
+        prev.map((item) =>
+          item.serverId === record.serverId
+            ? {
+                ...item,
+                confirmedLabel: updated.confirmed_label,
+                confirmedBy: updated.confirmed_by || '',
+              }
+            : item
+        )
+      );
+      setSelected((prev) =>
+        prev
+          ? {
+              ...prev,
+              confirmedLabel: updated.confirmed_label,
+              confirmedBy: updated.confirmed_by || '',
+            }
+          : null
+      );
+      setFeedbackBanner(
+        `Diagnostic réel confirmé (${label === 1 ? 'Positif' : 'Négatif'}) et ajouté à la boucle d'apprentissage.`
+      );
+    } finally {
+      setConfirming(false);
+    }
+  }
 
   const records = useMemo(() => {
     const seen = new Set(serverRecords.map((r) => r.id));
@@ -167,7 +213,7 @@ export default function PatientsHistoryPage() {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((item) => {
+                {filtered.map((item, idx) => {
                   const badgeCls =
                     item.riskLevel === 'Élevé'
                       ? 'nm-badge nm-badge-danger'
@@ -175,7 +221,7 @@ export default function PatientsHistoryPage() {
                         ? 'nm-badge nm-badge-warning'
                         : 'nm-badge nm-badge-success';
                   return (
-                    <tr key={item.id}>
+                    <tr key={`${item.serverId ? `srv-${item.serverId}` : (item.id || 'rec')}-${idx}`}>
                       <td>
                         <strong>{item.patientName}</strong>
                         <div className="nm-mono" style={{ fontSize: '0.73rem', color: 'var(--nm-text-muted)' }}>
@@ -194,7 +240,15 @@ export default function PatientsHistoryPage() {
                         <span className={badgeCls}>{item.riskLevel}</span>
                       </td>
                       <td style={{ fontSize: '0.83rem', color: 'var(--nm-text-secondary)' }}>
-                        {item.summary}
+                        <div>{item.summary}</div>
+                        {item.confirmedLabel !== null && item.confirmedLabel !== undefined && (
+                          <span
+                            className={`nm-badge ${item.confirmedLabel === 1 ? 'nm-badge-danger' : 'nm-badge-success'}`}
+                            style={{ marginTop: '0.25rem' }}
+                          >
+                            Confirmé : {item.confirmedLabel === 1 ? 'Positif' : 'Négatif'}
+                          </span>
+                        )}
                       </td>
                       <td style={{ textAlign: 'right' }}>
                         <button
@@ -270,6 +324,56 @@ export default function PatientsHistoryPage() {
                 {JSON.stringify(selected.inputs, null, 2)}
               </pre>
             </div>
+
+            {selected.serverId && (
+              <div
+                className="nm-stat-pill"
+                style={{ marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}
+              >
+                <div className="nm-between">
+                  <strong style={{ fontSize: '0.86rem' }}>
+                    Validation Clinique (Apprentissage Continu en Boucle)
+                  </strong>
+                  {selected.confirmedLabel !== null && selected.confirmedLabel !== undefined && (
+                    <span
+                      className={`nm-badge ${selected.confirmedLabel === 1 ? 'nm-badge-danger' : 'nm-badge-success'}`}
+                    >
+                      <CheckCircle2 size={13} />
+                      <span>
+                        Issue réelle : {selected.confirmedLabel === 1 ? 'Positif (1)' : 'Négatif (0)'}
+                      </span>
+                    </span>
+                  )}
+                </div>
+                <p style={{ fontSize: '0.78rem', color: 'var(--nm-text-secondary)', margin: 0 }}>
+                  Confirmez le diagnostic réel constaté pour injecter ce cas anonymisé dans la prochaine
+                  boucle de réentraînement IA.
+                </p>
+                <div className="nm-row" style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="nm-btn nm-btn-outline nm-btn-sm"
+                    disabled={confirming}
+                    onClick={() => handleConfirmOutcome(selected, 1)}
+                  >
+                    Confirmer Cas Positif (1)
+                  </button>
+                  <button
+                    type="button"
+                    className="nm-btn nm-btn-outline nm-btn-sm"
+                    disabled={confirming}
+                    onClick={() => handleConfirmOutcome(selected, 0)}
+                  >
+                    Confirmer Cas Négatif (0)
+                  </button>
+                </div>
+                {feedbackBanner && (
+                  <div className="nm-alert nm-alert-success" style={{ padding: '0.45rem 0.65rem', fontSize: '0.8rem' }}>
+                    {feedbackBanner}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="nm-between">
               <span style={{ fontSize: '0.78rem', color: 'var(--nm-text-muted)' }}>

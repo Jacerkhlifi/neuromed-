@@ -5,7 +5,7 @@
   "selected_strategy": "kidney_regularized",
   "selected_strategy_label": "R\u00e9gularisation Anti-Overfit (SelectK + Shallow Stack)",
   "decision_threshold": 0.5,
-  "features": [
+  "feature_order": [
     "age",
     "bp",
     "sg",
@@ -31,35 +31,7 @@
     "pe",
     "ane"
   ],
-  "numeric": [
-    "age",
-    "bp",
-    "sg",
-    "al",
-    "su",
-    "bgr",
-    "bu",
-    "sc",
-    "sod",
-    "pot",
-    "hemo",
-    "pcv",
-    "wc",
-    "rc"
-  ],
-  "categorical": [
-    "rbc",
-    "pc",
-    "pcc",
-    "ba",
-    "htn",
-    "dm",
-    "cad",
-    "appet",
-    "pe",
-    "ane"
-  ],
-  "profile": {
+  "columns": {
     "age": {
       "type": "numeric",
       "min": 2.0,
@@ -225,7 +197,7 @@
       "mode": "no"
     }
   },
-  "feature_order": [
+  "features": [
     "age",
     "bp",
     "sg",
@@ -251,7 +223,35 @@
     "pe",
     "ane"
   ],
-  "columns": {
+  "numeric": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc"
+  ],
+  "categorical": [
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "profile": {
     "age": {
       "type": "numeric",
       "min": 2.0,

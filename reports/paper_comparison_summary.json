@@ -1,7 +1,7 @@
 {
   "diseases": [
-    "diabetes",
     "heart",
+    "diabetes",
     "kidney",
     "liver",
     "skin"

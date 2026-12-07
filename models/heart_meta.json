@@ -5,7 +5,7 @@
   "selected_strategy": "dagging",
   "selected_strategy_label": "Dagging (Disjoint Folds)",
   "decision_threshold": 0.5,
-  "features": [
+  "feature_order": [
     "age",
     "sex",
     "cp",
@@ -20,23 +20,7 @@
     "ca",
     "thal"
   ],
-  "numeric": [
-    "age",
-    "sex",
-    "cp",
-    "trestbps",
-    "chol",
-    "fbs",
-    "restecg",
-    "thalach",
-    "exang",
-    "oldpeak",
-    "slope",
-    "ca",
-    "thal"
-  ],
-  "categorical": [],
-  "profile": {
+  "columns": {
     "age": {
       "type": "numeric",
       "min": 29.0,
@@ -116,7 +100,7 @@
       "median": 2.0
     }
   },
-  "feature_order": [
+  "features": [
     "age",
     "sex",
     "cp",
@@ -131,7 +115,23 @@
     "ca",
     "thal"
   ],
-  "columns": {
+  "numeric": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "categorical": [],
+  "profile": {
     "age": {
       "type": "numeric",
       "min": 29.0,

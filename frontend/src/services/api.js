@@ -817,3 +817,84 @@ export async function sendChatMessage({ message, history = [], model = 'gemini-3
   }
   return data;
 }
+
+export async function confirmDiagnosticFeedback(resultId, confirmedLabel, clinicalNote = undefined) {
+  const res = await apiFetch(
+    `/results/${resultId}/feedback`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({
+        confirmed_label: confirmedLabel,
+        clinical_note: clinicalNote,
+      }),
+    },
+    5000
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+export async function fetchLoopStatus() {
+  const res = await apiFetch('/admin/loop', { method: 'GET' }, 5000);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+export async function updateLoopConfig(patch) {
+  const res = await apiFetch(
+    '/admin/loop/config',
+    {
+      method: 'POST',
+      body: JSON.stringify(patch),
+    },
+    5000
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+export async function runLoopCycleNow(target = 'all', strategy = 'auto') {
+  const res = await apiFetch(
+    '/admin/loop/run',
+    {
+      method: 'POST',
+      body: JSON.stringify({ target, strategy }),
+    },
+    6000
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || `HTTP ${res.status}`);
+  }
+  return data.training;
+}
+
+export async function uploadFeedbackCsv(disease, file) {
+  const formData = new FormData();
+  formData.append('disease', disease);
+  formData.append('file', file, file.name || 'feedback.csv');
+  const headers = new Headers();
+  if (inMemoryCsrfToken) {
+    headers.set('X-CSRF-Token', inMemoryCsrfToken);
+  }
+  const res = await fetch(`${getApiBaseUrl()}/admin/feedback/upload-csv`, {
+    method: 'POST',
+    credentials: 'include',
+    headers,
+    body: formData,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.detail || `Erreur serveur HTTP ${res.status}`);
+  }
+  return data;
+}

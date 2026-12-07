@@ -8,6 +8,7 @@ import {
   Play,
   RefreshCw,
   ShieldCheck,
+  Upload,
   Users,
 } from 'lucide-react';
 import { useAuth } from '../context/authStore';
@@ -15,8 +16,11 @@ import {
   fetchAdminOverview,
   fetchAdminTrainingStatus,
   fetchPaperComparisonSummary,
+  runLoopCycleNow,
   startAdminTraining,
   updateAdminUser,
+  updateLoopConfig,
+  uploadFeedbackCsv,
   verifyAdminModels,
 } from '../services/api';
 
@@ -47,6 +51,10 @@ export default function AdminModelsPage() {
   const [trainingStarting, setTrainingStarting] = useState(false);
   const [banner, setBanner] = useState(null);
   const [error, setError] = useState('');
+  const [csvDisease, setCsvDisease] = useState('heart');
+  const [csvUploading, setCsvUploading] = useState(false);
+  const [loopSaving, setLoopSaving] = useState(false);
+  const csvInputRef = useRef(null);
   const pollRef = useRef(null);
 
   const loadOverview = useCallback(async () => {
@@ -189,6 +197,53 @@ export default function AdminModelsPage() {
     }
   };
 
+  const handleLoopConfigPatch = async (patch) => {
+    setError('');
+    setLoopSaving(true);
+    try {
+      const nextLoop = await updateLoopConfig(patch);
+      setOverview((prev) => (prev ? { ...prev, loop: nextLoop } : prev));
+      setBanner('Configuration de la boucle continue enregistrée.');
+    } catch (err) {
+      setError(err.message || 'Impossible de mettre à jour la boucle continue.');
+    } finally {
+      setLoopSaving(false);
+    }
+  };
+
+  const handleRunLoopNow = async () => {
+    setError('');
+    setTrainingStarting(true);
+    try {
+      const state = await runLoopCycleNow(loopConfig.target || 'all', loopConfig.strategy || 'auto');
+      setOverview((prev) => (prev ? { ...prev, training: state } : prev));
+      setBanner("Cycle d'apprentissage en boucle (Champion/Challenger) démarré en arrière-plan…");
+    } catch (err) {
+      setError(err.message || 'Impossible de démarrer un cycle en boucle.');
+    } finally {
+      setTrainingStarting(false);
+    }
+  };
+
+  const handleCsvUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError('');
+    setCsvUploading(true);
+    try {
+      const res = await uploadFeedbackCsv(csvDisease, file);
+      await loadOverview();
+      setBanner(
+        `CSV importé (${csvDisease}) : ${res.inserted} cas labellisé(s) ajouté(s) à la file de réentraînement (${res.rejected} ignoré(s)).`
+      );
+    } catch (err) {
+      setError(err.message || "Échec de l'import CSV.");
+    } finally {
+      setCsvUploading(false);
+      if (csvInputRef.current) csvInputRef.current.value = '';
+    }
+  };
+
   if (loading) {
     return <div className="nm-card">Chargement du panneau d&apos;administration IA…</div>;
   }
@@ -196,6 +251,19 @@ export default function AdminModelsPage() {
   const models = overview?.models || [];
   const strategies = overview?.strategies || [{ id: 'auto', label: 'Auto (Meilleure CV)' }];
   const training = overview?.training || { status: 'idle', completed: [], results: {} };
+  const loopState = overview?.loop || {};
+  const loopConfig = loopState.config || {
+    enabled: false,
+    interval_minutes: 15,
+    min_new_samples: 5,
+    auto_promote: true,
+    target: 'all',
+    strategy: 'auto',
+    total_cycles: 0,
+  };
+  const pendingCounts = loopState.pending_counts || {};
+  const feedbackCounts = loopState.feedback_counts || {};
+  const loopRuns = loopState.runs || [];
   const recentLogs = overview?.telemetry?.recent || [];
   const users = overview?.users || [];
   const activeBenchmarkModel = models.find((m) => m.disease === benchmarkDisease) || models[0];
@@ -238,7 +306,7 @@ export default function AdminModelsPage() {
             onClick={() => handleVerify(null)}
           >
             <FlaskConical size={16} />
-            <span>{verifyingTarget === 'all' ? 'Vérification...' : 'Vérifier les 4 modèles'}</span>
+            <span>{verifyingTarget === 'all' ? 'Vérification...' : `Vérifier les ${models.length || 5} modèles`}</span>
           </button>
           <button
             type="button"
@@ -452,6 +520,190 @@ export default function AdminModelsPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="nm-card nm-stack">
+        <div className="nm-between">
+          <div>
+            <h2 className="nm-card-title">Apprentissage Continu en Boucle (Closed-Loop ML)</h2>
+            <p className="nm-card-subtitle">
+              Réentraînement périodique ou sur seuil dès qu&apos;un lot de diagnostics confirmés (dossiers patients
+              ou CSV labellisés) est collecté, avec contrôle qualité Champion/Challenger avant mise en production.
+            </p>
+          </div>
+          <span className={`nm-badge ${loopConfig.enabled ? 'nm-badge-success' : 'nm-badge-neutral'}`}>
+            {loopConfig.enabled ? `Boucle active · ${loopConfig.total_cycles || 0} cycle(s)` : `En pause · ${loopConfig.total_cycles || 0} cycle(s)`}
+          </span>
+        </div>
+
+        <div className="nm-grid-3">
+          <div className="nm-stat-pill nm-stack" style={{ gap: '0.5rem' }}>
+            <div className="nm-between">
+              <strong style={{ fontSize: '0.88rem' }}>Boucle automatique</strong>
+              <label className="nm-switch" aria-label="Activer la boucle automatique">
+                <input
+                  type="checkbox"
+                  checked={Boolean(loopConfig.enabled)}
+                  disabled={loopSaving}
+                  onChange={(e) => handleLoopConfigPatch({ enabled: e.target.checked })}
+                />
+                <span className="nm-switch-track" />
+              </label>
+            </div>
+            <div className="nm-between">
+              <span style={{ fontSize: '0.8rem', color: 'var(--nm-text-secondary)' }}>Auto-promotion Champion</span>
+              <label className="nm-switch" aria-label="Activer l'auto-promotion Champion/Challenger">
+                <input
+                  type="checkbox"
+                  checked={Boolean(loopConfig.auto_promote)}
+                  disabled={loopSaving}
+                  onChange={(e) => handleLoopConfigPatch({ auto_promote: e.target.checked })}
+                />
+                <span className="nm-switch-track" />
+              </label>
+            </div>
+          </div>
+
+          <div className="nm-stat-pill nm-stack" style={{ gap: '0.5rem' }}>
+            <div className="nm-between">
+              <label htmlFor="loop-interval-select" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                Fréquence de boucle
+              </label>
+              <select
+                id="loop-interval-select"
+                className="nm-input"
+                style={{ width: 'auto', minHeight: 'auto', padding: '0.28rem 0.5rem', fontSize: '0.8rem' }}
+                value={loopConfig.interval_minutes}
+                disabled={loopSaving}
+                onChange={(e) => handleLoopConfigPatch({ interval_minutes: Number(e.target.value) })}
+              >
+                <option value={1}>Toutes les 1 min (Démo)</option>
+                <option value={5}>Toutes les 5 min</option>
+                <option value={15}>Toutes les 15 min</option>
+                <option value={60}>Toutes les 60 min</option>
+                <option value={360}>Toutes les 6 heures</option>
+              </select>
+            </div>
+            <div className="nm-between">
+              <label htmlFor="loop-threshold-select" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                Seuil nouveaux cas
+              </label>
+              <select
+                id="loop-threshold-select"
+                className="nm-input"
+                style={{ width: 'auto', minHeight: 'auto', padding: '0.28rem 0.5rem', fontSize: '0.8rem' }}
+                value={loopConfig.min_new_samples}
+                disabled={loopSaving}
+                onChange={(e) => handleLoopConfigPatch({ min_new_samples: Number(e.target.value) })}
+              >
+                <option value={1}>1 nouveau cas</option>
+                <option value={3}>3 nouveaux cas</option>
+                <option value={5}>5 nouveaux cas</option>
+                <option value={10}>10 nouveaux cas</option>
+                <option value={25}>25 nouveaux cas</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="nm-stat-pill nm-stack" style={{ gap: '0.55rem' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 700 }}>Importer de nouvelles données (CSV labellisé)</div>
+            <div className="nm-row" style={{ gap: '0.45rem', flexWrap: 'wrap' }}>
+              <select
+                aria-label="Pathologie CSV"
+                className="nm-input"
+                style={{ width: 'auto', minHeight: 'auto', padding: '0.3rem 0.5rem', fontSize: '0.8rem' }}
+                value={csvDisease}
+                onChange={(e) => setCsvDisease(e.target.value)}
+              >
+                {models.map((m) => (
+                  <option key={m.disease} value={m.disease}>
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="nm-btn nm-btn-outline nm-btn-sm"
+                disabled={csvUploading}
+                onClick={() => csvInputRef.current?.click()}
+              >
+                <Upload size={14} />
+                <span>{csvUploading ? 'Import...' : 'Charger CSV'}</span>
+              </button>
+              <input
+                ref={csvInputRef}
+                type="file"
+                accept=".csv,text/csv"
+                onChange={handleCsvUpload}
+                style={{ display: 'none' }}
+              />
+            </div>
+            <button
+              type="button"
+              className="nm-btn nm-btn-primary nm-btn-sm"
+              disabled={isTraining || trainingStarting}
+              onClick={handleRunLoopNow}
+            >
+              <Play size={14} />
+              <span>Exécuter un cycle en boucle maintenant</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="nm-row" style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
+          {models.map((m) => {
+            const pend = pendingCounts[m.disease] || 0;
+            const tot = feedbackCounts[m.disease] || 0;
+            return (
+              <span key={m.disease} className={`nm-badge ${pend > 0 ? 'nm-badge-teal' : 'nm-badge-neutral'}`}>
+                {m.label} : {pend} en attente ({tot} total)
+              </span>
+            );
+          })}
+        </div>
+
+        {loopRuns.length > 0 && (
+          <div tabIndex={0} role="region" aria-labelledby="admin-loop-runs-caption" className="nm-responsive-table-wrap">
+            <table className="nm-responsive-table nm-admin-logs-table">
+              <caption id="admin-loop-runs-caption" className="nm-table-caption">
+                Historique récent des cycles de réentraînement Champion / Challenger
+              </caption>
+              <thead>
+                <tr>
+                  <th>Pathologie</th>
+                  <th>Déclencheur</th>
+                  <th>Cas ajoutés</th>
+                  <th>ROC-AUC (Δ)</th>
+                  <th>Test Acc</th>
+                  <th>Overfit Gap</th>
+                  <th>Décision</th>
+                </tr>
+              </thead>
+              <tbody>
+                {loopRuns.slice(0, 10).map((run) => (
+                  <tr key={run.id}>
+                    <th>{run.disease}</th>
+                    <td>{run.trigger}</td>
+                    <td className="nm-mono">+{run.feedback_rows} ({run.total_rows} tot.)</td>
+                    <td className="nm-mono">
+                      {num3(run.new_auc)}{' '}
+                      <span style={{ opacity: 0.75 }}>
+                        ({run.delta_auc >= 0 ? '+' : ''}{(Number(run.delta_auc || 0) * 100).toFixed(2)} pts)
+                      </span>
+                    </td>
+                    <td className="nm-mono">{pct(run.new_accuracy)}</td>
+                    <td className="nm-mono">{deltaLabel(run.overfit_gap)}</td>
+                    <td>
+                      <span className={`nm-badge ${run.promoted ? 'nm-badge-success' : 'nm-badge-warning'}`}>
+                        {run.promoted ? 'Promu' : 'Champion conservé'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       <section className="nm-card nm-stack">

@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -157,6 +159,82 @@ def clean_frame(path: Path) -> pd.DataFrame:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
     return df.drop_duplicates().reset_index(drop=True)
+
+
+def _format_target_for_spec(target_col: str, label: int):
+    if target_col == "classification":
+        return "ckd" if int(label) == 1 else "notckd"
+    if target_col == "Diabetic":
+        return "yes" if int(label) == 1 else "no"
+    if target_col == "Dataset":
+        return 1 if int(label) == 1 else 2
+    return 1 if int(label) == 1 else 0
+
+
+def load_training_frame(name: str, spec: dict) -> tuple[pd.DataFrame, int, int]:
+    """Load base dataset merged with verified human-in-the-loop feedback samples from SQLite."""
+    if name == "skin" and not (DATA_DIR / spec["file"]).exists():
+        prepare_skin_dataset()
+
+    base_df = clean_frame(DATA_DIR / spec["file"])
+    base_rows = len(base_df)
+
+    feedback_samples = []
+    try:
+        import auth_service
+
+        feedback_samples = auth_service.list_confirmed_samples(name)
+    except Exception:
+        feedback_samples = []
+
+    if not feedback_samples:
+        return base_df, base_rows, 0
+
+    col_lookup = {c.lower(): c for c in base_df.columns}
+    target_col = spec["target"]
+    feature_cols = [c for c in base_df.columns if c != target_col and c not in spec.get("drop", [])]
+
+    extra_rows = []
+    for sample in feedback_samples:
+        feats = sample.get("features") or {}
+        if not isinstance(feats, dict):
+            continue
+        lower_feats = {str(k).lower(): v for k, v in feats.items()}
+        row = {}
+        matched = 0
+        for col in feature_cols:
+            if col in feats:
+                row[col] = feats[col]
+                matched += 1
+            elif col.lower() in lower_feats:
+                row[col] = lower_feats[col.lower()]
+                matched += 1
+            else:
+                row[col] = np.nan
+        if matched == 0:
+            continue
+        for drop_col in spec.get("drop", []):
+            if drop_col in base_df.columns:
+                row[drop_col] = base_rows + len(extra_rows) + 1
+        row[target_col] = _format_target_for_spec(target_col, int(sample["label"]))
+        extra_rows.append(row)
+
+    if not extra_rows:
+        return base_df, base_rows, 0
+
+    extra_df = pd.DataFrame(extra_rows, columns=base_df.columns)
+    for col in base_df.select_dtypes(include=[np.number]).columns:
+        extra_df[col] = pd.to_numeric(extra_df[col], errors="coerce")
+    for col in base_df.columns:
+        if col not in base_df.select_dtypes(include=[np.number]).columns:
+            extra_df[col] = extra_df[col].astype(object).where(extra_df[col].notna(), np.nan)
+            extra_df[col] = extra_df[col].map(lambda v: str(v).strip() if pd.notna(v) else np.nan)
+
+    combined = pd.concat([base_df, extra_df], ignore_index=True)
+    subset_cols = [c for c in combined.columns if c not in spec.get("drop", [])]
+    combined = combined.drop_duplicates(subset=subset_cols, keep="last").reset_index(drop=True)
+    added_rows = max(0, len(combined) - base_rows)
+    return combined, base_rows, added_rows
 
 
 def prepare(spec: dict, frame: pd.DataFrame):
@@ -616,15 +694,20 @@ def _train_skin_multiclass():
     return out_path
 
 
-def train_one(name: str, spec: dict, strategy: str = "auto") -> dict:
+def train_one(
+    name: str,
+    spec: dict,
+    strategy: str = "auto",
+    *,
+    fast_loop: bool = False,
+    promote_gate: bool = False,
+    trigger: str = "manual",
+) -> dict:
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     FRONTEND_REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
-    if name == "skin":
-        prepare_skin_dataset()
-
-    frame = clean_frame(DATA_DIR / spec["file"])
+    frame, base_rows, feedback_rows = load_training_frame(name, spec)
     X, y, (num_cols, cat_cols) = prepare(spec, frame)
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.20, random_state=RANDOM_STATE, stratify=y
@@ -637,14 +720,37 @@ def train_one(name: str, spec: dict, strategy: str = "auto") -> dict:
     else:
         cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
 
-    # Always benchmark all 15 paper models (+ kidney_regularized for renal or soft_voting/clinical for others)
-    candidate_keys = [key for key, _, _, _ in PAPER_MODELS]
-    if name == "kidney":
-        candidate_keys.append("kidney_regularized")
-    elif name in ENGINEERED_COLUMNS:
-        candidate_keys.extend(["clinical_threshold_ensemble", "soft_voting"])
+    existing_report_path = REPORT_DIR / f"{name}_metrics.json"
+    prev_report = (
+        json.loads(existing_report_path.read_text(encoding="utf-8"))
+        if existing_report_path.exists()
+        else None
+    )
+
+    if fast_loop:
+        incumbent_key = prev_report.get("selected_strategy") if prev_report else None
+        candidate_keys = [
+            k
+            for k in (
+                incumbent_key,
+                "classical_stacking",
+                "catboost",
+                "xgboost",
+                "random_forest",
+                "kidney_regularized" if name == "kidney" else ("clinical_threshold_ensemble" if name in ENGINEERED_COLUMNS else "soft_voting"),
+            )
+            if k and k in STRATEGIES and k != "auto"
+        ]
+        candidate_keys = list(dict.fromkeys(candidate_keys))
     else:
-        candidate_keys.append("soft_voting")
+        # Always benchmark all 15 paper models (+ kidney_regularized for renal or soft_voting/clinical for others)
+        candidate_keys = [key for key, _, _, _ in PAPER_MODELS]
+        if name == "kidney":
+            candidate_keys.append("kidney_regularized")
+        elif name in ENGINEERED_COLUMNS:
+            candidate_keys.extend(["clinical_threshold_ensemble", "soft_voting"])
+        else:
+            candidate_keys.append("soft_voting")
 
     if strategy != "auto" and strategy not in candidate_keys:
         candidate_keys.append(strategy)
@@ -688,15 +794,85 @@ def train_one(name: str, spec: dict, strategy: str = "auto") -> dict:
         "confusion_matrix": chosen_summary["confusion_matrix"],
     }
 
+    # Merge benchmarks cleanly when running fast_loop so prior 15-model entries remain visible
+    merged_by_key = {}
+    if fast_loop and prev_report:
+        for row in prev_report.get("strategy_benchmarks", []):
+            merged_by_key[row["strategy"]] = row
+    for _, _, row in evaluated:
+        merged_by_key[row["strategy"]] = row
     sorted_benchmarks = sorted(
-        [s for _, _, s in evaluated],
+        list(merged_by_key.values()),
         key=lambda r: (r["roc_auc"], r["accuracy"]),
         reverse=True,
     )
 
-    joblib.dump(chosen_pipe, MODEL_DIR / f"{name}.joblib")
+    prev_auc = float(prev_report["metrics_stacking"]["roc_auc"]) if prev_report else None
+    new_auc = float(stacking_metrics["roc_auc"])
+    delta_auc = round(new_auc - (prev_auc if prev_auc is not None else new_auc), 4)
 
-    if name == "skin":
+    promoted = True
+    gate_note = "Modèle mis à jour avec succès."
+    if promote_gate and prev_report is not None and (MODEL_DIR / f"{name}.joblib").exists():
+        overfit_bad = chosen_summary["overfit_gap"] > 0.15
+        kidney_memorized = name == "kidney" and (stacking_metrics["accuracy"] >= 0.99 or new_auc >= 0.995)
+        regressed = new_auc < float(prev_auc) - 0.005
+        if overfit_bad or kidney_memorized or regressed:
+            promoted = False
+            reasons = []
+            if overfit_bad:
+                reasons.append(f"surapprentissage ({chosen_summary['overfit_gap']:+.1%})")
+            if kidney_memorized:
+                reasons.append("score rénal non régularisé (>=99%/0.995)")
+            if regressed:
+                reasons.append(f"baisse ROC-AUC ({new_auc:.3f} < {prev_auc:.3f})")
+            gate_note = f"Champion conservé : {', '.join(reasons)}."
+
+    try:
+        import auth_service
+
+        auth_service.record_training_run({
+            "disease": name,
+            "trigger": trigger,
+            "strategy": chosen_key,
+            "base_rows": base_rows,
+            "feedback_rows": feedback_rows,
+            "total_rows": len(frame),
+            "prev_auc": prev_auc,
+            "new_auc": new_auc,
+            "new_accuracy": stacking_metrics["accuracy"],
+            "delta_auc": delta_auc,
+            "overfit_gap": chosen_summary["overfit_gap"],
+            "promoted": promoted,
+            "notes": gate_note,
+        })
+    except Exception:
+        pass
+
+    if not promoted and prev_report is not None:
+        return {
+            **prev_report,
+            "loop_evaluation": {
+                "promoted": False,
+                "candidate_strategy": chosen_key,
+                "candidate_auc": new_auc,
+                "delta_auc": delta_auc,
+                "feedback_rows": feedback_rows,
+                "notes": gate_note,
+            },
+        }
+
+    # Archive previous champion model snapshot before promoting challenger
+    current_model_path = MODEL_DIR / f"{name}.joblib"
+    if current_model_path.exists():
+        history_dir = MODEL_DIR / "history"
+        history_dir.mkdir(parents=True, exist_ok=True)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        shutil.copy2(current_model_path, history_dir / f"{name}_{ts}.joblib")
+
+    joblib.dump(chosen_pipe, current_model_path)
+
+    if name == "skin" and not fast_loop:
         _train_skin_multiclass()
 
     weights = feature_weights(chosen_pipe, X_test, y_test, X.columns.tolist())
@@ -731,6 +907,8 @@ def train_one(name: str, spec: dict, strategy: str = "auto") -> dict:
         "selected_strategy_label": STRATEGIES.get(chosen_key, chosen_key),
         "decision_threshold": chosen_summary["decision_threshold"],
         "dataset_rows_after_cleaning": int(len(frame)),
+        "base_rows": int(base_rows),
+        "feedback_rows": int(feedback_rows),
         "train_rows": int(len(X_train)),
         "test_rows": int(len(X_test)),
         "paper_models_count": len(PAPER_MODELS),
@@ -751,6 +929,12 @@ def train_one(name: str, spec: dict, strategy: str = "auto") -> dict:
         "metrics_random_forest_baseline": baseline_metrics,
         "strategy_benchmarks": sorted_benchmarks,
         "feature_importance": weights,
+        "loop_evaluation": {
+            "promoted": True,
+            "delta_auc": delta_auc,
+            "feedback_rows": feedback_rows,
+            "notes": gate_note,
+        },
     }
 
     report_json = json.dumps(report, indent=2)

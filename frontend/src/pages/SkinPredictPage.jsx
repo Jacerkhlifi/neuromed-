@@ -218,6 +218,7 @@ export default function SkinPredictPage() {
             subtype: data.predicted_subtype,
             subtype_name: data.predicted_subtype_name,
             ...(data.image_summary || {}),
+            ...(data.extracted_features || {}),
           },
           clinical_note: data.summary,
           source: 'api-image',

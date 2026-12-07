@@ -5,6 +5,8 @@
   "selected_strategy_label": "R\u00e9gularisation Anti-Overfit (SelectK + Shallow Stack)",
   "decision_threshold": 0.5,
   "dataset_rows_after_cleaning": 400,
+  "base_rows": 400,
+  "feedback_rows": 0,
   "train_rows": 320,
   "test_rows": 80,
   "paper_models_count": 15,
@@ -609,5 +611,11 @@
       "feature": "ane",
       "weight": 0.0
     }
-  ]
+  ],
+  "loop_evaluation": {
+    "promoted": true,
+    "delta_auc": 0.0,
+    "feedback_rows": 0,
+    "notes": "Mod\u00e8le mis \u00e0 jour avec succ\u00e8s."
+  }
 }

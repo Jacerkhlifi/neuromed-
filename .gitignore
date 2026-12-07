@@ -18,6 +18,7 @@ data/neuromed.db
 data/neuromed.db-*
 data/skin/hmnist_28_28_RGB.csv
 models/heart_model.joblib
+models/history/
 
 # Logs & OS artifacts
 *.log

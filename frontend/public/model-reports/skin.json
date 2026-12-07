@@ -5,6 +5,8 @@
   "selected_strategy_label": "Soft Voting Hybride (LR + SVM + RF + XGB)",
   "decision_threshold": 0.5,
   "dataset_rows_after_cleaning": 10013,
+  "base_rows": 10013,
+  "feedback_rows": 0,
   "train_rows": 8010,
   "test_rows": 2003,
   "paper_models_count": 15,
@@ -673,5 +675,11 @@
       "feature": "aspect_pigment_ratio",
       "weight": 0.0
     }
-  ]
+  ],
+  "loop_evaluation": {
+    "promoted": true,
+    "delta_auc": 0.0,
+    "feedback_rows": 0,
+    "notes": "Mod\u00e8le mis \u00e0 jour avec succ\u00e8s."
+  }
 }

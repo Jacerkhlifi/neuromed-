@@ -342,6 +342,82 @@ def init_db() -> None:
             )
             """
         )
+        # Safe migrations for continuous-learning ground-truth feedback
+        diag_cols = {r[1] for r in conn.execute("PRAGMA table_info(diagnostic_results)").fetchall()}
+        if "confirmed_label" not in diag_cols:
+            conn.execute("ALTER TABLE diagnostic_results ADD COLUMN confirmed_label INTEGER")
+        if "confirmed_by" not in diag_cols:
+            conn.execute("ALTER TABLE diagnostic_results ADD COLUMN confirmed_by TEXT NOT NULL DEFAULT ''")
+        if "confirmed_at" not in diag_cols:
+            conn.execute("ALTER TABLE diagnostic_results ADD COLUMN confirmed_at TEXT NOT NULL DEFAULT ''")
+
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS training_samples (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                disease TEXT NOT NULL,
+                source_ref TEXT NOT NULL DEFAULT '',
+                features_json TEXT NOT NULL,
+                label INTEGER NOT NULL CHECK (label IN (0, 1)),
+                source TEXT NOT NULL DEFAULT 'clinical_feedback',
+                added_by TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_training_samples_source_ref
+            ON training_samples(disease, source_ref)
+            WHERE source_ref != ''
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS loop_config (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                enabled INTEGER NOT NULL DEFAULT 0,
+                interval_minutes INTEGER NOT NULL DEFAULT 15,
+                min_new_samples INTEGER NOT NULL DEFAULT 5,
+                auto_promote INTEGER NOT NULL DEFAULT 1,
+                target TEXT NOT NULL DEFAULT 'all',
+                strategy TEXT NOT NULL DEFAULT 'auto',
+                consumed_counts_json TEXT NOT NULL DEFAULT '{}',
+                last_tick_at TEXT NOT NULL DEFAULT '',
+                next_tick_at TEXT NOT NULL DEFAULT '',
+                total_cycles INTEGER NOT NULL DEFAULT 0,
+                updated_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO loop_config (id, enabled, interval_minutes, min_new_samples, auto_promote, target, strategy, updated_at)
+            VALUES (1, 0, 15, 5, 1, 'all', 'auto', ?)
+            """,
+            (utc_now_iso(),),
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS training_runs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                disease TEXT NOT NULL,
+                trigger TEXT NOT NULL DEFAULT 'manual',
+                strategy TEXT NOT NULL,
+                base_rows INTEGER NOT NULL DEFAULT 0,
+                feedback_rows INTEGER NOT NULL DEFAULT 0,
+                total_rows INTEGER NOT NULL DEFAULT 0,
+                prev_auc REAL,
+                new_auc REAL NOT NULL,
+                new_accuracy REAL NOT NULL,
+                delta_auc REAL NOT NULL DEFAULT 0.0,
+                overfit_gap REAL NOT NULL DEFAULT 0.0,
+                promoted INTEGER NOT NULL DEFAULT 1,
+                notes TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            )
+            """
+        )
         admin_pw = os.environ.get("NEUROMED_ADMIN_PASSWORD", "Admin@NeuroMed2026!")
         clinician_pw = os.environ.get("NEUROMED_CLINICIAN_PASSWORD", "Clinician@2026!")
         patient_pw = os.environ.get("NEUROMED_PATIENT_PASSWORD", "Patient@2026!")
@@ -696,3 +772,222 @@ def list_diagnostic_results(limit: int = 100) -> list[dict]:
             (limit,),
         ).fetchall()
         return [_serialize_result(r) for r in rows]
+
+
+def confirm_diagnostic_feedback(
+    record_id: int,
+    confirmed_label: int,
+    actor: dict,
+    clinical_note: str | None = None,
+) -> dict | None:
+    if confirmed_label not in (0, 1):
+        raise ValueError("confirmed_label doit être 0 (Négatif) ou 1 (Positif).")
+    now = utc_now_iso()
+    with get_conn() as conn:
+        row = conn.execute("SELECT * FROM diagnostic_results WHERE id = ?", (int(record_id),)).fetchone()
+        if not row:
+            return None
+        note = clinical_note.strip()[:600] if clinical_note is not None else row["clinical_note"]
+        conn.execute(
+            """
+            UPDATE diagnostic_results
+            SET confirmed_label = ?, confirmed_by = ?, confirmed_at = ?, clinical_note = ?
+            WHERE id = ?
+            """,
+            (int(confirmed_label), actor["full_name"], now, note, int(record_id)),
+        )
+        inputs = json.loads(row["inputs_json"] or "{}")
+        if inputs:
+            source_ref = f"diagnostic:{int(record_id)}"
+            conn.execute(
+                """
+                INSERT INTO training_samples (disease, source_ref, features_json, label, source, added_by, created_at)
+                VALUES (?, ?, ?, ?, 'clinical_feedback', ?, ?)
+                ON CONFLICT(disease, source_ref) WHERE source_ref != ''
+                DO UPDATE SET label = excluded.label, features_json = excluded.features_json,
+                              added_by = excluded.added_by, created_at = excluded.created_at
+                """,
+                (
+                    row["disease"],
+                    source_ref,
+                    json.dumps(inputs, ensure_ascii=False),
+                    int(confirmed_label),
+                    actor["full_name"],
+                    now,
+                ),
+            )
+        updated = conn.execute("SELECT * FROM diagnostic_results WHERE id = ?", (int(record_id),)).fetchone()
+        return _serialize_result(updated)
+
+
+def ingest_training_samples(
+    disease: str,
+    samples: list[dict],
+    *,
+    source: str = "csv_upload",
+    added_by: str = "",
+) -> int:
+    now = utc_now_iso()
+    inserted = 0
+    with get_conn() as conn:
+        for item in samples:
+            features = item.get("features") or {}
+            label = item.get("label")
+            if not features or label not in (0, 1):
+                continue
+            conn.execute(
+                """
+                INSERT INTO training_samples (disease, source_ref, features_json, label, source, added_by, created_at)
+                VALUES (?, '', ?, ?, ?, ?, ?)
+                """,
+                (
+                    disease,
+                    json.dumps(features, ensure_ascii=False),
+                    int(label),
+                    source,
+                    added_by,
+                    now,
+                ),
+            )
+            inserted += 1
+    return inserted
+
+
+def list_confirmed_samples(disease: str) -> list[dict]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT features_json, label FROM training_samples WHERE disease = ? ORDER BY id ASC",
+            (disease,),
+        ).fetchall()
+        out = []
+        for r in rows:
+            try:
+                feats = json.loads(r["features_json"] or "{}")
+                if isinstance(feats, dict) and feats:
+                    out.append({"features": feats, "label": int(r["label"])})
+            except Exception:
+                continue
+        return out
+
+
+def get_feedback_counts() -> dict[str, int]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT disease, COUNT(*) AS cnt FROM training_samples GROUP BY disease"
+        ).fetchall()
+        return {str(r["disease"]): int(r["cnt"]) for r in rows}
+
+
+def get_loop_config() -> dict:
+    with get_conn() as conn:
+        row = conn.execute("SELECT * FROM loop_config WHERE id = 1").fetchone()
+        if not row:
+            return {
+                "enabled": False,
+                "interval_minutes": 15,
+                "min_new_samples": 5,
+                "auto_promote": True,
+                "target": "all",
+                "strategy": "auto",
+                "consumed_counts": {},
+                "last_tick_at": "",
+                "next_tick_at": "",
+                "total_cycles": 0,
+                "updated_at": utc_now_iso(),
+            }
+        data = dict(row)
+        return {
+            "enabled": bool(data["enabled"]),
+            "interval_minutes": int(data["interval_minutes"]),
+            "min_new_samples": int(data["min_new_samples"]),
+            "auto_promote": bool(data["auto_promote"]),
+            "target": str(data["target"]),
+            "strategy": str(data["strategy"]),
+            "consumed_counts": json.loads(data.get("consumed_counts_json") or "{}"),
+            "last_tick_at": str(data.get("last_tick_at") or ""),
+            "next_tick_at": str(data.get("next_tick_at") or ""),
+            "total_cycles": int(data.get("total_cycles") or 0),
+            "updated_at": str(data.get("updated_at") or ""),
+        }
+
+
+def update_loop_config(patch: dict) -> dict:
+    current = get_loop_config()
+    enabled = bool(patch["enabled"]) if "enabled" in patch else current["enabled"]
+    interval_minutes = max(1, min(1440, int(patch.get("interval_minutes", current["interval_minutes"]))))
+    min_new_samples = max(1, min(500, int(patch.get("min_new_samples", current["min_new_samples"]))))
+    auto_promote = bool(patch["auto_promote"]) if "auto_promote" in patch else current["auto_promote"]
+    target = str(patch.get("target", current["target"]))
+    strategy = str(patch.get("strategy", current["strategy"]))
+    consumed_counts = patch.get("consumed_counts", current["consumed_counts"])
+    last_tick_at = str(patch.get("last_tick_at", current["last_tick_at"]))
+    next_tick_at = str(patch.get("next_tick_at", current["next_tick_at"]))
+    total_cycles = int(patch.get("total_cycles", current["total_cycles"]))
+    now = utc_now_iso()
+
+    with get_conn() as conn:
+        conn.execute(
+            """
+            UPDATE loop_config
+            SET enabled = ?, interval_minutes = ?, min_new_samples = ?, auto_promote = ?,
+                target = ?, strategy = ?, consumed_counts_json = ?, last_tick_at = ?,
+                next_tick_at = ?, total_cycles = ?, updated_at = ?
+            WHERE id = 1
+            """,
+            (
+                1 if enabled else 0,
+                interval_minutes,
+                min_new_samples,
+                1 if auto_promote else 0,
+                target,
+                strategy,
+                json.dumps(consumed_counts),
+                last_tick_at,
+                next_tick_at,
+                total_cycles,
+                now,
+            ),
+        )
+    return get_loop_config()
+
+
+def record_training_run(entry: dict) -> None:
+    with get_conn() as conn:
+        conn.execute(
+            """
+            INSERT INTO training_runs (
+                disease, trigger, strategy, base_rows, feedback_rows, total_rows,
+                prev_auc, new_auc, new_accuracy, delta_auc, overfit_gap, promoted, notes, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                str(entry["disease"]),
+                str(entry.get("trigger") or "manual"),
+                str(entry.get("strategy") or "auto"),
+                int(entry.get("base_rows") or 0),
+                int(entry.get("feedback_rows") or 0),
+                int(entry.get("total_rows") or 0),
+                entry.get("prev_auc"),
+                float(entry["new_auc"]),
+                float(entry["new_accuracy"]),
+                float(entry.get("delta_auc") or 0.0),
+                float(entry.get("overfit_gap") or 0.0),
+                1 if entry.get("promoted", True) else 0,
+                str(entry.get("notes") or "")[:500],
+                str(entry.get("created_at") or utc_now_iso()),
+            ),
+        )
+
+
+def list_training_runs(limit: int = 30) -> list[dict]:
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM training_runs ORDER BY id DESC LIMIT ?",
+            (int(limit),),
+        ).fetchall()
+        out = []
+        for r in rows:
+            item = dict(r)
+            item["promoted"] = bool(item["promoted"])
+            out.append(item)
+        return out
