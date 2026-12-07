@@ -1,0 +1,25 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+catboost_info/
+
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+
+# Secrets, runtime DB, and large raw Kaggle archive
+.env
+.env.*
+data/.gemini_key
+data/.session_secret
+data/neuromed.db
+data/neuromed.db-*
+data/skin/hmnist_28_28_RGB.csv
+models/heart_model.joblib
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db

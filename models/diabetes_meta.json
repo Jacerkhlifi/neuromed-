@@ -1,0 +1,353 @@
+{
+  "disease": "diabetes",
+  "label": "Diab\u00e8te",
+  "target": "Diabetic",
+  "selected_strategy": "clinical_threshold_ensemble",
+  "selected_strategy_label": "Ratios Cliniques + Seuil Calibr\u00e9 (Ensemble)",
+  "decision_threshold": 0.5,
+  "features": [
+    "Age",
+    "Gender",
+    "Family_Diabetes",
+    "highBP",
+    "PhysicallyActive",
+    "BMI",
+    "Smoking",
+    "Alcohol",
+    "Sleep",
+    "SoundSleep",
+    "RegularMedicine",
+    "JunkFood",
+    "Stress",
+    "BPLevel",
+    "Pregancies",
+    "Pdiabetes",
+    "UriationFreq"
+  ],
+  "numeric": [
+    "BMI",
+    "Sleep",
+    "SoundSleep",
+    "Pregancies"
+  ],
+  "categorical": [
+    "Age",
+    "Gender",
+    "Family_Diabetes",
+    "highBP",
+    "PhysicallyActive",
+    "Smoking",
+    "Alcohol",
+    "RegularMedicine",
+    "JunkFood",
+    "Stress",
+    "BPLevel",
+    "Pdiabetes",
+    "UriationFreq"
+  ],
+  "profile": {
+    "BMI": {
+      "type": "numeric",
+      "min": 15.0,
+      "max": 45.0,
+      "median": 26.0
+    },
+    "Sleep": {
+      "type": "numeric",
+      "min": 4.0,
+      "max": 11.0,
+      "median": 7.0
+    },
+    "SoundSleep": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 11.0,
+      "median": 5.0
+    },
+    "Pregancies": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    },
+    "Age": {
+      "type": "categorical",
+      "values": [
+        "40-49",
+        "50-59",
+        "60 or older",
+        "less than 40"
+      ],
+      "mode": "less than 40"
+    },
+    "Gender": {
+      "type": "categorical",
+      "values": [
+        "Female",
+        "Male"
+      ],
+      "mode": "Male"
+    },
+    "Family_Diabetes": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "highBP": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "PhysicallyActive": {
+      "type": "categorical",
+      "values": [
+        "less than half an hr",
+        "more than half an hr",
+        "none",
+        "one hr or more"
+      ],
+      "mode": "less than half an hr"
+    },
+    "Smoking": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "Alcohol": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "RegularMedicine": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "o",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "JunkFood": {
+      "type": "categorical",
+      "values": [
+        "always",
+        "occasionally",
+        "often",
+        "very often"
+      ],
+      "mode": "occasionally"
+    },
+    "Stress": {
+      "type": "categorical",
+      "values": [
+        "always",
+        "not at all",
+        "sometimes",
+        "very often"
+      ],
+      "mode": "sometimes"
+    },
+    "BPLevel": {
+      "type": "categorical",
+      "values": [
+        "High",
+        "Low",
+        "high",
+        "low",
+        "normal"
+      ],
+      "mode": "normal"
+    },
+    "Pdiabetes": {
+      "type": "categorical",
+      "values": [
+        "0",
+        "no",
+        "yes"
+      ],
+      "mode": "0"
+    },
+    "UriationFreq": {
+      "type": "categorical",
+      "values": [
+        "not much",
+        "quite often"
+      ],
+      "mode": "not much"
+    }
+  },
+  "feature_order": [
+    "Age",
+    "Gender",
+    "Family_Diabetes",
+    "highBP",
+    "PhysicallyActive",
+    "BMI",
+    "Smoking",
+    "Alcohol",
+    "Sleep",
+    "SoundSleep",
+    "RegularMedicine",
+    "JunkFood",
+    "Stress",
+    "BPLevel",
+    "Pregancies",
+    "Pdiabetes",
+    "UriationFreq"
+  ],
+  "columns": {
+    "BMI": {
+      "type": "numeric",
+      "min": 15.0,
+      "max": 45.0,
+      "median": 26.0
+    },
+    "Sleep": {
+      "type": "numeric",
+      "min": 4.0,
+      "max": 11.0,
+      "median": 7.0
+    },
+    "SoundSleep": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 11.0,
+      "median": 5.0
+    },
+    "Pregancies": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    },
+    "Age": {
+      "type": "categorical",
+      "values": [
+        "40-49",
+        "50-59",
+        "60 or older",
+        "less than 40"
+      ],
+      "mode": "less than 40"
+    },
+    "Gender": {
+      "type": "categorical",
+      "values": [
+        "Female",
+        "Male"
+      ],
+      "mode": "Male"
+    },
+    "Family_Diabetes": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "highBP": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "PhysicallyActive": {
+      "type": "categorical",
+      "values": [
+        "less than half an hr",
+        "more than half an hr",
+        "none",
+        "one hr or more"
+      ],
+      "mode": "less than half an hr"
+    },
+    "Smoking": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "Alcohol": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "RegularMedicine": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "o",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "JunkFood": {
+      "type": "categorical",
+      "values": [
+        "always",
+        "occasionally",
+        "often",
+        "very often"
+      ],
+      "mode": "occasionally"
+    },
+    "Stress": {
+      "type": "categorical",
+      "values": [
+        "always",
+        "not at all",
+        "sometimes",
+        "very often"
+      ],
+      "mode": "sometimes"
+    },
+    "BPLevel": {
+      "type": "categorical",
+      "values": [
+        "High",
+        "Low",
+        "high",
+        "low",
+        "normal"
+      ],
+      "mode": "normal"
+    },
+    "Pdiabetes": {
+      "type": "categorical",
+      "values": [
+        "0",
+        "no",
+        "yes"
+      ],
+      "mode": "0"
+    },
+    "UriationFreq": {
+      "type": "categorical",
+      "values": [
+        "not much",
+        "quite often"
+      ],
+      "mode": "not much"
+    }
+  }
+}

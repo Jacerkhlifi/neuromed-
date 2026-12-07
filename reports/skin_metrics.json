@@ -1,0 +1,677 @@
+{
+  "disease": "skin",
+  "label": "Dermatologie (Cancer cutan\u00e9)",
+  "selected_strategy": "soft_voting",
+  "selected_strategy_label": "Soft Voting Hybride (LR + SVM + RF + XGB)",
+  "decision_threshold": 0.5,
+  "dataset_rows_after_cleaning": 10013,
+  "train_rows": 8010,
+  "test_rows": 2003,
+  "paper_models_count": 15,
+  "paper_ensembles_count": 14,
+  "class_balance": {
+    "0": 8059,
+    "1": 1954
+  },
+  "best_parameters": {
+    "strategy": "soft_voting",
+    "decision_threshold": 0.5,
+    "cv_accuracy": 0.838,
+    "train_accuracy": 0.8681,
+    "overfit_gap": 0.0301
+  },
+  "cv_accuracy": 0.838,
+  "cv_roc_auc": 0.8716,
+  "train_accuracy": 0.8681,
+  "overfit_gap": 0.0301,
+  "metrics_stacking": {
+    "accuracy": 0.8212680978532202,
+    "precision": 0.5457063711911357,
+    "recall": 0.5038363171355499,
+    "f1_score": 0.523936170212766,
+    "roc_auc": 0.8546388023328869,
+    "auprc": 0.5431924260798109,
+    "confusion_matrix": [
+      [
+        1448,
+        164
+      ],
+      [
+        194,
+        197
+      ]
+    ]
+  },
+  "metrics_random_forest_baseline": {
+    "accuracy": 0.7673489765351972,
+    "precision": 0.4442793462109955,
+    "recall": 0.7647058823529411,
+    "f1_score": 0.5620300751879699,
+    "roc_auc": 0.8538851833753245,
+    "auprc": 0.5445155128093562,
+    "confusion_matrix": [
+      [
+        1238,
+        374
+      ],
+      [
+        92,
+        299
+      ]
+    ],
+    "cv_accuracy": 0.7813,
+    "cv_roc_auc": 0.8668
+  },
+  "strategy_benchmarks": [
+    {
+      "strategy": "classical_stacking",
+      "label": "Classical Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7613,
+      "cv_roc_auc": 0.8718,
+      "cv_f1": 0.5731,
+      "train_accuracy": 0.819,
+      "overfit_gap": 0.0577,
+      "decision_threshold": 0.5,
+      "accuracy": 0.7623564653020469,
+      "precision": 0.4397163120567376,
+      "recall": 0.7928388746803069,
+      "f1_score": 0.5656934306569343,
+      "roc_auc": 0.8589383968065595,
+      "auprc": 0.5570738829356419,
+      "confusion_matrix": [
+        [
+          1217,
+          395
+        ],
+        [
+          81,
+          310
+        ]
+      ]
+    },
+    {
+      "strategy": "multi_level_stacking",
+      "label": "Multi-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8424,
+      "cv_roc_auc": 0.872,
+      "cv_f1": 0.5519,
+      "train_accuracy": 0.8847,
+      "overfit_gap": 0.0423,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8277583624563155,
+      "precision": 0.5696969696969697,
+      "recall": 0.48081841432225064,
+      "f1_score": 0.521497919556172,
+      "roc_auc": 0.8570138919738788,
+      "auprc": 0.556962163941915,
+      "confusion_matrix": [
+        [
+          1470,
+          142
+        ],
+        [
+          203,
+          188
+        ]
+      ]
+    },
+    {
+      "strategy": "soft_voting",
+      "label": "Soft Voting Hybride (LR + SVM + RF + XGB)",
+      "family": "Clinique",
+      "is_ensemble": true,
+      "cv_accuracy": 0.838,
+      "cv_roc_auc": 0.8716,
+      "cv_f1": 0.5601,
+      "train_accuracy": 0.8681,
+      "overfit_gap": 0.0301,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8212680978532202,
+      "precision": 0.5457063711911357,
+      "recall": 0.5038363171355499,
+      "f1_score": 0.523936170212766,
+      "roc_auc": 0.8546388023328869,
+      "auprc": 0.5431924260798109,
+      "confusion_matrix": [
+        [
+          1448,
+          164
+        ],
+        [
+          194,
+          197
+        ]
+      ]
+    },
+    {
+      "strategy": "lightgbm",
+      "label": "LightGBM",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8437,
+      "cv_roc_auc": 0.8712,
+      "cv_f1": 0.4999,
+      "train_accuracy": 0.8878,
+      "overfit_gap": 0.0441,
+      "decision_threshold": 0.5,
+      "accuracy": 0.835247129306041,
+      "precision": 0.639269406392694,
+      "recall": 0.35805626598465473,
+      "f1_score": 0.45901639344262296,
+      "roc_auc": 0.8545943784785465,
+      "auprc": 0.5521579858246266,
+      "confusion_matrix": [
+        [
+          1533,
+          79
+        ],
+        [
+          251,
+          140
+        ]
+      ]
+    },
+    {
+      "strategy": "random_forest",
+      "label": "Random Forest",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7813,
+      "cv_roc_auc": 0.8668,
+      "cv_f1": 0.5789,
+      "train_accuracy": 0.8703,
+      "overfit_gap": 0.0891,
+      "decision_threshold": 0.5,
+      "accuracy": 0.7673489765351972,
+      "precision": 0.4442793462109955,
+      "recall": 0.7647058823529411,
+      "f1_score": 0.5620300751879699,
+      "roc_auc": 0.8538851833753245,
+      "auprc": 0.5445155128093562,
+      "confusion_matrix": [
+        [
+          1238,
+          374
+        ],
+        [
+          92,
+          299
+        ]
+      ]
+    },
+    {
+      "strategy": "two_level_stacking",
+      "label": "Two-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.772,
+      "cv_roc_auc": 0.8684,
+      "cv_f1": 0.5795,
+      "train_accuracy": 0.834,
+      "overfit_gap": 0.0619,
+      "decision_threshold": 0.5,
+      "accuracy": 0.7673489765351972,
+      "precision": 0.44377811094452774,
+      "recall": 0.7570332480818415,
+      "f1_score": 0.5595463137996219,
+      "roc_auc": 0.8535662835638084,
+      "auprc": 0.5410157431226016,
+      "confusion_matrix": [
+        [
+          1241,
+          371
+        ],
+        [
+          95,
+          296
+        ]
+      ]
+    },
+    {
+      "strategy": "extra_trees",
+      "label": "Extra Trees",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7322,
+      "cv_roc_auc": 0.8631,
+      "cv_f1": 0.5519,
+      "train_accuracy": 0.7831,
+      "overfit_gap": 0.0509,
+      "decision_threshold": 0.5,
+      "accuracy": 0.7174238642036944,
+      "precision": 0.3957091775923719,
+      "recall": 0.8491048593350383,
+      "f1_score": 0.5398373983739837,
+      "roc_auc": 0.8472184320917924,
+      "auprc": 0.5266526186356549,
+      "confusion_matrix": [
+        [
+          1105,
+          507
+        ],
+        [
+          59,
+          332
+        ]
+      ]
+    },
+    {
+      "strategy": "random_subspace",
+      "label": "Random Subspace",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7552,
+      "cv_roc_auc": 0.8583,
+      "cv_f1": 0.5606,
+      "train_accuracy": 0.8196,
+      "overfit_gap": 0.0644,
+      "decision_threshold": 0.5,
+      "accuracy": 0.7438841737393909,
+      "precision": 0.41823056300268097,
+      "recall": 0.7979539641943734,
+      "f1_score": 0.5488126649076517,
+      "roc_auc": 0.8469280904723525,
+      "auprc": 0.5236586778853564,
+      "confusion_matrix": [
+        [
+          1178,
+          434
+        ],
+        [
+          79,
+          312
+        ]
+      ]
+    },
+    {
+      "strategy": "xgboost",
+      "label": "XGBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8432,
+      "cv_roc_auc": 0.8672,
+      "cv_f1": 0.4805,
+      "train_accuracy": 0.8657,
+      "overfit_gap": 0.0225,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8252621068397404,
+      "precision": 0.6030150753768844,
+      "recall": 0.3069053708439898,
+      "f1_score": 0.4067796610169492,
+      "roc_auc": 0.8465663533727225,
+      "auprc": 0.5316872908946582,
+      "confusion_matrix": [
+        [
+          1533,
+          79
+        ],
+        [
+          271,
+          120
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_bagging",
+      "label": "Classical Bagging",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7755,
+      "cv_roc_auc": 0.8543,
+      "cv_f1": 0.5692,
+      "train_accuracy": 0.8235,
+      "overfit_gap": 0.048,
+      "decision_threshold": 0.5,
+      "accuracy": 0.7563654518222666,
+      "precision": 0.4291970802919708,
+      "recall": 0.7519181585677749,
+      "f1_score": 0.5464684014869888,
+      "roc_auc": 0.8440286406935199,
+      "auprc": 0.5173727210818033,
+      "confusion_matrix": [
+        [
+          1221,
+          391
+        ],
+        [
+          97,
+          294
+        ]
+      ]
+    },
+    {
+      "strategy": "catboost",
+      "label": "CatBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8307,
+      "cv_roc_auc": 0.8604,
+      "cv_f1": 0.3633,
+      "train_accuracy": 0.8458,
+      "overfit_gap": 0.015,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8202695956065901,
+      "precision": 0.6068965517241379,
+      "recall": 0.22506393861892582,
+      "f1_score": 0.3283582089552239,
+      "roc_auc": 0.8359744372449595,
+      "auprc": 0.5082879963262297,
+      "confusion_matrix": [
+        [
+          1555,
+          57
+        ],
+        [
+          303,
+          88
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_boosting",
+      "label": "Classical Boosting (GB)",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8322,
+      "cv_roc_auc": 0.857,
+      "cv_f1": 0.3998,
+      "train_accuracy": 0.8504,
+      "overfit_gap": 0.0182,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8212680978532202,
+      "precision": 0.6050955414012739,
+      "recall": 0.24296675191815856,
+      "f1_score": 0.3467153284671533,
+      "roc_auc": 0.831007691673066,
+      "auprc": 0.5092769068625358,
+      "confusion_matrix": [
+        [
+          1550,
+          62
+        ],
+        [
+          296,
+          95
+        ]
+      ]
+    },
+    {
+      "strategy": "dagging",
+      "label": "Dagging (Disjoint Folds)",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7763,
+      "cv_roc_auc": 0.8351,
+      "cv_f1": 0.5469,
+      "train_accuracy": 0.8022,
+      "overfit_gap": 0.0259,
+      "decision_threshold": 0.5,
+      "accuracy": 0.7578632051922117,
+      "precision": 0.42746913580246915,
+      "recall": 0.7084398976982097,
+      "f1_score": 0.5332050048123196,
+      "roc_auc": 0.8286452945618855,
+      "auprc": 0.4831161073930169,
+      "confusion_matrix": [
+        [
+          1241,
+          371
+        ],
+        [
+          114,
+          277
+        ]
+      ]
+    },
+    {
+      "strategy": "adaboost",
+      "label": "AdaBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8248,
+      "cv_roc_auc": 0.8448,
+      "cv_f1": 0.3915,
+      "train_accuracy": 0.8296,
+      "overfit_gap": 0.0047,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8062905641537693,
+      "precision": 0.5085714285714286,
+      "recall": 0.22762148337595908,
+      "f1_score": 0.31448763250883394,
+      "roc_auc": 0.8081064014774104,
+      "auprc": 0.44380629557833323,
+      "confusion_matrix": [
+        [
+          1526,
+          86
+        ],
+        [
+          302,
+          89
+        ]
+      ]
+    },
+    {
+      "strategy": "decision_tree",
+      "label": "Decision Tree (Base)",
+      "family": "Bagging",
+      "is_ensemble": false,
+      "cv_accuracy": 0.7235,
+      "cv_roc_auc": 0.8034,
+      "cv_f1": 0.5199,
+      "train_accuracy": 0.777,
+      "overfit_gap": 0.0535,
+      "decision_threshold": 0.5,
+      "accuracy": 0.710434348477284,
+      "precision": 0.3828996282527881,
+      "recall": 0.7902813299232737,
+      "f1_score": 0.5158597662771286,
+      "roc_auc": 0.80306905370844,
+      "auprc": 0.4522796195200908,
+      "confusion_matrix": [
+        [
+          1114,
+          498
+        ],
+        [
+          82,
+          309
+        ]
+      ]
+    },
+    {
+      "strategy": "logitboost",
+      "label": "LogitBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8102,
+      "cv_roc_auc": 0.8286,
+      "cv_f1": 0.0948,
+      "train_accuracy": 0.8121,
+      "overfit_gap": 0.0019,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8072890664003994,
+      "precision": 0.5806451612903226,
+      "recall": 0.04603580562659847,
+      "f1_score": 0.08530805687203792,
+      "roc_auc": 0.8005273746136712,
+      "auprc": 0.4373685459869354,
+      "confusion_matrix": [
+        [
+          1599,
+          13
+        ],
+        [
+          373,
+          18
+        ]
+      ]
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "g_mean",
+      "weight": 11.0
+    },
+    {
+      "feature": "erythema_index",
+      "weight": 10.4
+    },
+    {
+      "feature": "blue_white_veil",
+      "weight": 8.9
+    },
+    {
+      "feature": "val_std",
+      "weight": 6.9
+    },
+    {
+      "feature": "edge_laplacian",
+      "weight": 6.5
+    },
+    {
+      "feature": "border_contrast_g",
+      "weight": 6.3
+    },
+    {
+      "feature": "val_mean",
+      "weight": 5.9
+    },
+    {
+      "feature": "sat_mean",
+      "weight": 5.0
+    },
+    {
+      "feature": "center_r",
+      "weight": 4.5
+    },
+    {
+      "feature": "r_mean",
+      "weight": 4.0
+    },
+    {
+      "feature": "center_b",
+      "weight": 2.9
+    },
+    {
+      "feature": "b_mean",
+      "weight": 2.8
+    },
+    {
+      "feature": "g_std",
+      "weight": 2.8
+    },
+    {
+      "feature": "g_q85",
+      "weight": 2.7
+    },
+    {
+      "feature": "b_q15",
+      "weight": 2.7
+    },
+    {
+      "feature": "border_contrast_b",
+      "weight": 2.6
+    },
+    {
+      "feature": "center_chroma_std",
+      "weight": 1.7
+    },
+    {
+      "feature": "edge_dy",
+      "weight": 1.5
+    },
+    {
+      "feature": "b_q85",
+      "weight": 1.4
+    },
+    {
+      "feature": "edge_dx",
+      "weight": 1.2
+    },
+    {
+      "feature": "dark_pigment_frac",
+      "weight": 1.0
+    },
+    {
+      "feature": "radial_grad_p90",
+      "weight": 1.0
+    },
+    {
+      "feature": "r_std",
+      "weight": 0.8
+    },
+    {
+      "feature": "g_q15",
+      "weight": 0.8
+    },
+    {
+      "feature": "r_q85",
+      "weight": 0.7
+    },
+    {
+      "feature": "melanin_heterogeneity",
+      "weight": 0.7
+    },
+    {
+      "feature": "hue_mean",
+      "weight": 0.5
+    },
+    {
+      "feature": "hue_std",
+      "weight": 0.5
+    },
+    {
+      "feature": "border_contrast_r",
+      "weight": 0.4
+    },
+    {
+      "feature": "asym_lr",
+      "weight": 0.4
+    },
+    {
+      "feature": "r_q15",
+      "weight": 0.3
+    },
+    {
+      "feature": "center_g",
+      "weight": 0.2
+    },
+    {
+      "feature": "radial_grad_mean",
+      "weight": 0.2
+    },
+    {
+      "feature": "quadrant_var",
+      "weight": 0.2
+    },
+    {
+      "feature": "b_std",
+      "weight": 0.1
+    },
+    {
+      "feature": "sat_std",
+      "weight": 0.1
+    },
+    {
+      "feature": "border_hue_diff",
+      "weight": 0.1
+    },
+    {
+      "feature": "asym_tb",
+      "weight": 0.0
+    },
+    {
+      "feature": "asym_diag",
+      "weight": 0.0
+    },
+    {
+      "feature": "aspect_pigment_ratio",
+      "weight": 0.0
+    }
+  ]
+}

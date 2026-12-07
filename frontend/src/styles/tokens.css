@@ -1,0 +1,131 @@
+:root {
+  /* Thème par défaut : Esthétique Mockup (Sidebar claire glacée + Canvas Midnight Teal Glass) */
+  --nm-primary: #2dd4bf;
+  --nm-primary-strong: #14b8a6;
+  --nm-primary-hover: #5eead4;
+  --nm-primary-soft: rgba(45, 212, 191, 0.14);
+  --nm-primary-border: rgba(45, 212, 191, 0.34);
+
+  --nm-secondary: #60a5fa;
+  --nm-secondary-soft: rgba(96, 165, 250, 0.14);
+
+  --nm-indigo: #818cf8;
+  --nm-indigo-soft: rgba(129, 140, 248, 0.16);
+
+  /* Canvas principal sombre (Midnight Navy) */
+  --nm-bg: #0b1929;
+  --nm-bg-subtle: #112338;
+  --nm-surface: rgba(16, 33, 52, 0.78);
+  --nm-surface-solid: #102134;
+  --nm-surface-elevated: rgba(21, 43, 66, 0.88);
+  --nm-surface-hover: rgba(26, 53, 80, 0.9);
+
+  /* Sidebar même couleur Midnight Navy que l'espace principal */
+  --nm-sidebar-bg: #0b1929;
+  --nm-sidebar-surface: rgba(21, 43, 66, 0.85);
+  --nm-sidebar-text: #a5bbd0;
+  --nm-sidebar-text-strong: #f1f5f9;
+  --nm-sidebar-border: rgba(148, 184, 214, 0.16);
+
+  /* Typographie sur canvas sombre */
+  --nm-text: #f1f5f9;
+  --nm-text-secondary: #b6c6d8;
+  --nm-text-muted: #7f95ad;
+  --nm-text-inverse: #07131e;
+
+  /* Bordures vitrées */
+  --nm-border: rgba(148, 184, 214, 0.16);
+  --nm-border-strong: rgba(45, 212, 191, 0.32);
+
+  /* Sémantique Risque Clinique */
+  --nm-success: #34d399;
+  --nm-success-soft: rgba(52, 211, 153, 0.15);
+  --nm-success-border: rgba(52, 211, 153, 0.34);
+
+  --nm-warning: #fbbf24;
+  --nm-warning-soft: rgba(251, 191, 36, 0.15);
+  --nm-warning-border: rgba(251, 191, 36, 0.34);
+
+  --nm-danger: #fb7185;
+  --nm-danger-soft: rgba(251, 113, 133, 0.16);
+  --nm-danger-border: rgba(251, 113, 133, 0.36);
+
+  --nm-info: #38bdf8;
+  --nm-info-soft: rgba(56, 189, 248, 0.14);
+
+  /* Polices */
+  --nm-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nm-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Rayons */
+  --nm-radius-xs: 8px;
+  --nm-radius-sm: 10px;
+  --nm-radius-md: 14px;
+  --nm-radius-lg: 18px;
+  --nm-radius-xl: 22px;
+  --nm-radius-full: 9999px;
+
+  /* Ombres & Lueurs */
+  --nm-shadow-xs: 0 2px 6px rgba(4, 12, 22, 0.25);
+  --nm-shadow-sm: 0 8px 20px rgba(4, 12, 22, 0.32);
+  --nm-shadow-md: 0 14px 34px rgba(4, 12, 22, 0.42);
+  --nm-shadow-lg: 0 24px 52px rgba(2, 8, 16, 0.58);
+  --nm-shadow-glow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+  --nm-teal-glow: 0 0 28px rgba(45, 212, 191, 0.2);
+
+  /* Dimensions Layout */
+  --nm-sidebar-width: 264px;
+  --nm-topbar-height: 70px;
+  --nm-transition: 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mode alternatif Clair Clinique si l'utilisateur bascule le thème */
+[data-theme='light'] {
+  --nm-primary: #0d9488;
+  --nm-primary-strong: #0f766e;
+  --nm-primary-hover: #0f766e;
+  --nm-primary-soft: rgba(13, 148, 136, 0.1);
+  --nm-primary-border: rgba(13, 148, 136, 0.28);
+
+  --nm-secondary: #2563eb;
+  --nm-secondary-soft: rgba(37, 99, 235, 0.1);
+  --nm-indigo: #6366f1;
+  --nm-indigo-soft: rgba(99, 102, 241, 0.1);
+
+  --nm-bg: #f3f7f9;
+  --nm-bg-subtle: #e8eff3;
+  --nm-surface: #ffffff;
+  --nm-surface-solid: #ffffff;
+  --nm-surface-elevated: #ffffff;
+  --nm-surface-hover: #f8fbfc;
+
+  --nm-sidebar-bg: #ffffff;
+  --nm-sidebar-surface: #eef4f6;
+  --nm-sidebar-text: #475569;
+  --nm-sidebar-text-strong: #0f172a;
+  --nm-sidebar-border: #e2e8f0;
+
+  --nm-text: #0f172a;
+  --nm-text-secondary: #475569;
+  --nm-text-muted: #64748b;
+  --nm-text-inverse: #ffffff;
+
+  --nm-border: #dfe7ee;
+  --nm-border-strong: #cbd5e1;
+
+  --nm-success: #059669;
+  --nm-success-soft: rgba(5, 150, 105, 0.11);
+  --nm-success-border: rgba(5, 150, 105, 0.28);
+  --nm-warning: #d97706;
+  --nm-warning-soft: rgba(217, 119, 6, 0.11);
+  --nm-warning-border: rgba(217, 119, 6, 0.28);
+  --nm-danger: #e11d48;
+  --nm-danger-soft: rgba(225, 29, 72, 0.1);
+  --nm-danger-border: rgba(225, 29, 72, 0.26);
+
+  --nm-shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --nm-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --nm-shadow-md: 0 12px 26px rgba(15, 23, 42, 0.09);
+  --nm-shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+  --nm-teal-glow: 0 10px 25px rgba(13, 148, 136, 0.12);
+}

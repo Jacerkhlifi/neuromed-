@@ -1,0 +1,420 @@
+{
+  "disease": "kidney",
+  "label": "Maladie r\u00e9nale",
+  "target": "classification",
+  "selected_strategy": "kidney_regularized",
+  "selected_strategy_label": "R\u00e9gularisation Anti-Overfit (SelectK + Shallow Stack)",
+  "decision_threshold": 0.5,
+  "features": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "numeric": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc"
+  ],
+  "categorical": [
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "profile": {
+    "age": {
+      "type": "numeric",
+      "min": 2.0,
+      "max": 90.0,
+      "median": 55.0
+    },
+    "bp": {
+      "type": "numeric",
+      "min": 50.0,
+      "max": 180.0,
+      "median": 80.0
+    },
+    "sg": {
+      "type": "numeric",
+      "min": 1.005,
+      "max": 1.025,
+      "median": 1.02
+    },
+    "al": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 5.0,
+      "median": 0.0
+    },
+    "su": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 5.0,
+      "median": 0.0
+    },
+    "bgr": {
+      "type": "numeric",
+      "min": 22.0,
+      "max": 490.0,
+      "median": 121.0
+    },
+    "bu": {
+      "type": "numeric",
+      "min": 1.5,
+      "max": 391.0,
+      "median": 42.0
+    },
+    "sc": {
+      "type": "numeric",
+      "min": 0.4,
+      "max": 76.0,
+      "median": 1.3
+    },
+    "sod": {
+      "type": "numeric",
+      "min": 4.5,
+      "max": 163.0,
+      "median": 138.0
+    },
+    "pot": {
+      "type": "numeric",
+      "min": 2.5,
+      "max": 47.0,
+      "median": 4.4
+    },
+    "hemo": {
+      "type": "numeric",
+      "min": 3.1,
+      "max": 17.8,
+      "median": 12.65
+    },
+    "pcv": {
+      "type": "numeric",
+      "min": 9.0,
+      "max": 54.0,
+      "median": 40.0
+    },
+    "wc": {
+      "type": "numeric",
+      "min": 2200.0,
+      "max": 26400.0,
+      "median": 8000.0
+    },
+    "rc": {
+      "type": "numeric",
+      "min": 2.1,
+      "max": 8.0,
+      "median": 4.8
+    },
+    "rbc": {
+      "type": "categorical",
+      "values": [
+        "abnormal",
+        "normal"
+      ],
+      "mode": "normal"
+    },
+    "pc": {
+      "type": "categorical",
+      "values": [
+        "abnormal",
+        "normal"
+      ],
+      "mode": "normal"
+    },
+    "pcc": {
+      "type": "categorical",
+      "values": [
+        "notpresent",
+        "present"
+      ],
+      "mode": "notpresent"
+    },
+    "ba": {
+      "type": "categorical",
+      "values": [
+        "notpresent",
+        "present"
+      ],
+      "mode": "notpresent"
+    },
+    "htn": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "dm": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "cad": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "appet": {
+      "type": "categorical",
+      "values": [
+        "good",
+        "poor"
+      ],
+      "mode": "good"
+    },
+    "pe": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "ane": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    }
+  },
+  "feature_order": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "columns": {
+    "age": {
+      "type": "numeric",
+      "min": 2.0,
+      "max": 90.0,
+      "median": 55.0
+    },
+    "bp": {
+      "type": "numeric",
+      "min": 50.0,
+      "max": 180.0,
+      "median": 80.0
+    },
+    "sg": {
+      "type": "numeric",
+      "min": 1.005,
+      "max": 1.025,
+      "median": 1.02
+    },
+    "al": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 5.0,
+      "median": 0.0
+    },
+    "su": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 5.0,
+      "median": 0.0
+    },
+    "bgr": {
+      "type": "numeric",
+      "min": 22.0,
+      "max": 490.0,
+      "median": 121.0
+    },
+    "bu": {
+      "type": "numeric",
+      "min": 1.5,
+      "max": 391.0,
+      "median": 42.0
+    },
+    "sc": {
+      "type": "numeric",
+      "min": 0.4,
+      "max": 76.0,
+      "median": 1.3
+    },
+    "sod": {
+      "type": "numeric",
+      "min": 4.5,
+      "max": 163.0,
+      "median": 138.0
+    },
+    "pot": {
+      "type": "numeric",
+      "min": 2.5,
+      "max": 47.0,
+      "median": 4.4
+    },
+    "hemo": {
+      "type": "numeric",
+      "min": 3.1,
+      "max": 17.8,
+      "median": 12.65
+    },
+    "pcv": {
+      "type": "numeric",
+      "min": 9.0,
+      "max": 54.0,
+      "median": 40.0
+    },
+    "wc": {
+      "type": "numeric",
+      "min": 2200.0,
+      "max": 26400.0,
+      "median": 8000.0
+    },
+    "rc": {
+      "type": "numeric",
+      "min": 2.1,
+      "max": 8.0,
+      "median": 4.8
+    },
+    "rbc": {
+      "type": "categorical",
+      "values": [
+        "abnormal",
+        "normal"
+      ],
+      "mode": "normal"
+    },
+    "pc": {
+      "type": "categorical",
+      "values": [
+        "abnormal",
+        "normal"
+      ],
+      "mode": "normal"
+    },
+    "pcc": {
+      "type": "categorical",
+      "values": [
+        "notpresent",
+        "present"
+      ],
+      "mode": "notpresent"
+    },
+    "ba": {
+      "type": "categorical",
+      "values": [
+        "notpresent",
+        "present"
+      ],
+      "mode": "notpresent"
+    },
+    "htn": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "dm": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "cad": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "appet": {
+      "type": "categorical",
+      "values": [
+        "good",
+        "poor"
+      ],
+      "mode": "good"
+    },
+    "pe": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    },
+    "ane": {
+      "type": "categorical",
+      "values": [
+        "no",
+        "yes"
+      ],
+      "mode": "no"
+    }
+  }
+}

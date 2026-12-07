@@ -1,0 +1,774 @@
+/* Grille principale inspirée de la maquette : Chart 2/3 + AI Insights 1/3 */
+.nm-mockup-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.nm-insights-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nm-insights-ring-row {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 0.45rem 0;
+}
+
+.nm-mini-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.nm-mini-ring svg {
+  width: 96px;
+  height: 96px;
+  transform: rotate(-90deg);
+}
+
+.nm-mini-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: var(--nm-font-mono);
+  color: var(--nm-text);
+}
+
+.nm-section-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--nm-text);
+  margin: 0.25rem 0 0.85rem;
+}
+
+/* Split Layout Formulaire + Résultat (Heart & Neuro) */
+.nm-diagnostic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.nm-form-section {
+  padding-top: 1.1rem;
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--nm-border);
+}
+
+.nm-form-section:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
+.nm-form-section-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nm-primary);
+  margin-bottom: 0.9rem;
+}
+
+.nm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 1rem;
+}
+
+.nm-result-sticky {
+  position: sticky;
+  top: calc(var(--nm-topbar-height) + 1.25rem);
+}
+
+/* Jauge de Risque Circulaire */
+.nm-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.85rem 0 0.45rem;
+}
+
+.nm-gauge-svg {
+  width: 176px;
+  height: 176px;
+  transform: rotate(-90deg);
+}
+
+.nm-gauge-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 12;
+}
+
+[data-theme='light'] .nm-gauge-bg {
+  stroke: var(--nm-bg-subtle);
+}
+
+.nm-gauge-arc {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1), stroke 250ms ease;
+}
+
+.nm-gauge-center {
+  position: relative;
+  margin-top: -124px;
+  height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.nm-gauge-percent {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: var(--nm-font-mono);
+  color: var(--nm-text);
+  line-height: 1;
+}
+
+.nm-gauge-caption {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--nm-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Matrice de Confusion */
+.nm-cm-grid {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(90px, 1fr));
+  gap: 0.55rem;
+  align-items: center;
+  max-width: 420px;
+}
+
+.nm-cm-axis {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--nm-text-muted);
+  text-align: center;
+}
+
+.nm-cm-cell {
+  border-radius: var(--nm-radius-md);
+  padding: 1.15rem 0.75rem;
+  text-align: center;
+  border: 1px solid var(--nm-border);
+}
+
+.nm-cm-cell strong {
+  display: block;
+  font-size: 1.45rem;
+  font-family: var(--nm-font-mono);
+}
+
+.nm-cm-cell span {
+  font-size: 0.72rem;
+  color: var(--nm-text-muted);
+}
+
+.nm-cm-tp {
+  background: var(--nm-success-soft);
+  border-color: var(--nm-success-border);
+}
+.nm-cm-tn {
+  background: var(--nm-primary-soft);
+  border-color: var(--nm-primary-border);
+}
+.nm-cm-fp,
+.nm-cm-fn {
+  background: var(--nm-danger-soft);
+  border-color: var(--nm-danger-border);
+}
+
+/* Checklist Symptômes Neuro FAST */
+.nm-fast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.nm-fast-tile {
+  border: 1px solid var(--nm-border);
+  border-radius: var(--nm-radius-md);
+  padding: 0.85rem;
+  cursor: pointer;
+  background: var(--nm-bg-subtle);
+  color: var(--nm-text);
+  transition: all var(--nm-transition);
+  text-align: left;
+}
+
+.nm-fast-tile.selected {
+  border-color: var(--nm-danger);
+  background: var(--nm-danger-soft);
+}
+
+.nm-fast-tile strong {
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 0.2rem;
+}
+
+.nm-fast-tile span {
+  font-size: 0.75rem;
+  color: var(--nm-text-muted);
+}
+
+/* Responsive pages */
+@media (max-width: 1120px) {
+  .nm-mockup-top-grid,
+  .nm-diagnostic-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nm-result-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .nm-form-grid,
+  .nm-fast-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Authentification & Validation moderne */
+.nm-auth-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  background: var(--nm-bg);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(96, 165, 250, 0.12) 0%, transparent 45%);
+}
+
+.nm-auth-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.nm-auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.75rem;
+}
+
+.nm-auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--nm-bg);
+}
+
+.nm-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nm-auth-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.3rem;
+  border-radius: var(--nm-radius-md);
+  background: var(--nm-bg-subtle);
+  border: 1px solid var(--nm-border);
+}
+
+.nm-auth-tabs > button {
+  flex: 1;
+  min-height: 44px;
+}
+
+.nm-auth-title {
+  font-size: 1.25rem;
+}
+
+.nm-auth-field {
+  gap: 0.35rem;
+}
+
+.nm-auth-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  padding: 0.72rem 0.9rem;
+}
+
+.nm-auth-input:focus-visible {
+  outline: 2px solid var(--nm-primary);
+  outline-offset: 2px;
+}
+
+.nm-form-hint-top {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--nm-text-muted);
+}
+
+.nm-password-rules {
+  margin: 0 0 0.35rem;
+  padding-inline-start: 1.15rem;
+  font-size: 0.8rem;
+  color: var(--nm-text-muted);
+  line-height: 1.45;
+}
+
+.nm-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--nm-radius-xs);
+  border: 1px solid var(--nm-border);
+  background: var(--nm-bg-subtle);
+  color: var(--nm-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nm-password-toggle:hover {
+  border-color: var(--nm-primary-border);
+  color: var(--nm-text);
+}
+
+.nm-password-toggle:focus-visible {
+  outline: 2px solid var(--nm-primary);
+  outline-offset: 2px;
+}
+
+.nm-field-error {
+  display: none;
+  color: var(--nm-danger);
+  font-size: 0.84rem;
+  margin-top: 0.2rem;
+}
+
+.nm-auth-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--nm-danger);
+  background: var(--nm-danger-soft);
+}
+
+.nm-auth-input:is(:user-invalid, .user-invalid-fallback) + .nm-field-error {
+  display: block;
+}
+
+.nm-auth-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--nm-success);
+}
+
+.nm-auth-field:has(.nm-auth-input:is(:user-invalid, .user-invalid-fallback)) .nm-password-rules {
+  color: var(--nm-danger);
+  font-weight: 600;
+}
+
+.nm-auth-field:has(.nm-auth-input:is(:user-valid, .user-valid-fallback)) .nm-password-rules {
+  visibility: hidden;
+}
+
+.nm-demo-accounts {
+  border-top: 1px solid var(--nm-border);
+  padding-top: 1rem;
+  margin-top: 0.25rem;
+}
+
+.nm-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.nm-demo-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.nm-demo-item {
+  border: 1px solid var(--nm-border);
+  border-radius: var(--nm-radius-md);
+  background: var(--nm-bg-subtle);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+@media (max-width: 520px) {
+  .nm-demo-grid,
+  .nm-demo-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nm-role-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.nm-role-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.nm-role-option {
+  position: relative;
+}
+
+.nm-role-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.nm-role-option label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--nm-radius-md);
+  border: 1px solid var(--nm-border);
+  background: var(--nm-bg-subtle);
+  cursor: pointer;
+  transition: border-color var(--nm-transition), background var(--nm-transition);
+}
+
+.nm-role-option label strong {
+  font-size: 0.88rem;
+  color: var(--nm-text);
+}
+
+.nm-role-option label span {
+  font-size: 0.74rem;
+  color: var(--nm-text-muted);
+}
+
+.nm-role-option input:checked + label {
+  border-color: var(--nm-primary);
+  background: var(--nm-primary-soft);
+}
+
+.nm-role-option input:focus-visible + label {
+  outline: 2px solid var(--nm-primary);
+  outline-offset: 2px;
+}
+
+/* Profil Patient & Modale Native <dialog> */
+.nm-profile-dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+
+.nm-profile-dl-item dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--nm-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.nm-profile-dl-item dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--nm-text);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .nm-profile-dl,
+  .nm-role-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nm-patient-results-table {
+  --label-2: "Médecin";
+  --label-3: "Score IA";
+  --label-4: "Risque";
+  --label-5: "Date";
+  --label-6: "Action";
+}
+
+.nm-benchmarks-table {
+  --label-2: "CV Accuracy";
+  --label-3: "CV ROC-AUC";
+  --label-4: "Test Accuracy";
+  --label-5: "Test ROC-AUC";
+  --label-6: "F1 / Écart";
+  --label-7: "Écart / Action";
+}
+
+dialog.nm-native-dialog {
+  margin: auto;
+  width: min(680px, calc(100vw - 2rem));
+  max-height: 90vh;
+  overflow: auto;
+  padding: 1.5rem;
+  border-radius: var(--nm-radius-xl);
+  border: 1px solid var(--nm-border-strong);
+  background: var(--nm-surface-solid);
+  color: var(--nm-text);
+  box-shadow: var(--nm-shadow-lg);
+}
+
+dialog.nm-native-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.nm-native-dialog::backdrop {
+  background: rgba(4, 12, 22, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.nm-dialog-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.55rem;
+}
+
+.nm-dialog-input-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--nm-radius-sm);
+  border: 1px solid var(--nm-border);
+  background: var(--nm-bg-subtle);
+}
+
+/* Sidebar utilisateur connecté */
+.nm-user-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--nm-sidebar-border);
+  background: var(--nm-sidebar-surface);
+}
+
+.nm-user-meta {
+  min-width: 0;
+}
+
+.nm-user-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--nm-sidebar-text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nm-user-email {
+  font-size: 0.7rem;
+  color: var(--nm-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nm-logout-btn {
+  width: 100%;
+  justify-content: center;
+  border: 1px solid var(--nm-sidebar-border);
+}
+
+/* Tableaux Responsives Administration (Container Queries + Sticky Headers) */
+.nm-responsive-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 75vh);
+  border: 1px solid var(--nm-border);
+  border-radius: var(--nm-radius-md);
+  container-type: inline-size;
+}
+
+.nm-responsive-table-wrap:focus-visible {
+  outline: 2px solid var(--nm-primary);
+  outline-offset: 2px;
+}
+
+.nm-table-caption {
+  text-align: start;
+  font-size: 0.78rem;
+  color: var(--nm-text-muted);
+  padding: 0.65rem 1rem 0.35rem;
+}
+
+.nm-responsive-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.nm-responsive-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.nm-responsive-table thead th {
+  padding: 0.78rem 0.95rem;
+  background: var(--nm-surface-solid);
+  color: var(--nm-text-secondary);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--nm-border);
+  white-space: nowrap;
+}
+
+.nm-responsive-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--nm-surface-solid);
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid var(--nm-border);
+  font-weight: 600;
+  color: var(--nm-text);
+  vertical-align: top;
+}
+
+.nm-responsive-table tbody td {
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid var(--nm-border);
+  color: var(--nm-text);
+  vertical-align: top;
+}
+
+.nm-responsive-table tbody tr:last-child th,
+.nm-responsive-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nm-admin-models-table {
+  --label-2: "Santé";
+  --label-3: "Stacking";
+  --label-4: "Vs Baseline";
+  --label-5: "Test Live";
+  --label-6: "Télémétrie";
+  --label-7: "Actions";
+}
+
+.nm-admin-logs-table {
+  --label-2: "Utilisateur";
+  --label-3: "Risque";
+  --label-4: "Latence";
+  --label-5: "Date";
+}
+
+.nm-admin-users-table {
+  --label-2: "Rôle";
+  --label-3: "Statut";
+  --label-4: "Action";
+}
+
+@container (width < 600px) {
+  .nm-responsive-table,
+  .nm-responsive-table thead,
+  .nm-responsive-table tbody,
+  .nm-responsive-table tr,
+  .nm-responsive-table th,
+  .nm-responsive-table td {
+    display: block;
+  }
+
+  .nm-responsive-table thead {
+    display: none;
+  }
+
+  .nm-responsive-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--nm-border);
+    border-radius: var(--nm-radius-md);
+    overflow: hidden;
+    background: var(--nm-bg-subtle);
+  }
+
+  .nm-responsive-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    border-bottom: 1px solid var(--nm-border);
+  }
+
+  .nm-responsive-table tbody td {
+    padding: 0.65rem 0.95rem;
+  }
+
+  .nm-responsive-table td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    font-weight: 700;
+    color: var(--nm-text-muted);
+  }
+
+  .nm-responsive-table td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    font-weight: 700;
+    color: var(--nm-text-muted);
+  }
+
+  .nm-responsive-table td:nth-child(4)::before {
+    content: var(--label-4) ": ";
+    font-weight: 700;
+    color: var(--nm-text-muted);
+  }
+
+  .nm-responsive-table td:nth-child(5)::before {
+    content: var(--label-5) ": ";
+    font-weight: 700;
+    color: var(--nm-text-muted);
+  }
+
+  .nm-responsive-table td:nth-child(6)::before {
+    content: var(--label-6) ": ";
+    font-weight: 700;
+    color: var(--nm-text-muted);
+  }
+
+  .nm-responsive-table td:nth-child(7)::before {
+    content: var(--label-7) ": ";
+    font-weight: 700;
+    color: var(--nm-text-muted);
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "disease": "heart",
+  "label": "Cardiologie",
+  "target": "target",
+  "selected_strategy": "dagging",
+  "selected_strategy_label": "Dagging (Disjoint Folds)",
+  "decision_threshold": 0.5,
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "numeric": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "categorical": [],
+  "profile": {
+    "age": {
+      "type": "numeric",
+      "min": 29.0,
+      "max": 77.0,
+      "median": 55.5
+    },
+    "sex": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 1.0
+    },
+    "cp": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 1.0
+    },
+    "trestbps": {
+      "type": "numeric",
+      "min": 94.0,
+      "max": 200.0,
+      "median": 130.0
+    },
+    "chol": {
+      "type": "numeric",
+      "min": 126.0,
+      "max": 564.0,
+      "median": 240.5
+    },
+    "fbs": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "restecg": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 2.0,
+      "median": 1.0
+    },
+    "thalach": {
+      "type": "numeric",
+      "min": 71.0,
+      "max": 202.0,
+      "median": 152.5
+    },
+    "exang": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "oldpeak": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 6.2,
+      "median": 0.8
+    },
+    "slope": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 2.0,
+      "median": 1.0
+    },
+    "ca": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    },
+    "thal": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 2.0
+    }
+  },
+  "feature_order": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "columns": {
+    "age": {
+      "type": "numeric",
+      "min": 29.0,
+      "max": 77.0,
+      "median": 55.5
+    },
+    "sex": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 1.0
+    },
+    "cp": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 1.0
+    },
+    "trestbps": {
+      "type": "numeric",
+      "min": 94.0,
+      "max": 200.0,
+      "median": 130.0
+    },
+    "chol": {
+      "type": "numeric",
+      "min": 126.0,
+      "max": 564.0,
+      "median": 240.5
+    },
+    "fbs": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "restecg": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 2.0,
+      "median": 1.0
+    },
+    "thalach": {
+      "type": "numeric",
+      "min": 71.0,
+      "max": 202.0,
+      "median": 152.5
+    },
+    "exang": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 1.0,
+      "median": 0.0
+    },
+    "oldpeak": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 6.2,
+      "median": 0.8
+    },
+    "slope": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 2.0,
+      "median": 1.0
+    },
+    "ca": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    },
+    "thal": {
+      "type": "numeric",
+      "min": 0.0,
+      "max": 3.0,
+      "median": 2.0
+    }
+  }
+}

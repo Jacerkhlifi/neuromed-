@@ -1,0 +1,613 @@
+{
+  "disease": "diabetes",
+  "label": "Diab\u00e8te",
+  "selected_strategy": "clinical_threshold_ensemble",
+  "selected_strategy_label": "Ratios Cliniques + Seuil Calibr\u00e9 (Ensemble)",
+  "decision_threshold": 0.5,
+  "dataset_rows_after_cleaning": 328,
+  "train_rows": 261,
+  "test_rows": 66,
+  "paper_models_count": 15,
+  "paper_ensembles_count": 14,
+  "class_balance": {
+    "0": 233,
+    "1": 94
+  },
+  "best_parameters": {
+    "strategy": "clinical_threshold_ensemble",
+    "decision_threshold": 0.5,
+    "cv_accuracy": 0.8354,
+    "train_accuracy": 0.8879,
+    "overfit_gap": 0.0525
+  },
+  "cv_accuracy": 0.8354,
+  "cv_roc_auc": 0.8873,
+  "train_accuracy": 0.8879,
+  "overfit_gap": 0.0525,
+  "metrics_stacking": {
+    "accuracy": 0.8181818181818182,
+    "precision": 0.7058823529411765,
+    "recall": 0.631578947368421,
+    "f1_score": 0.6666666666666666,
+    "roc_auc": 0.9092945128779395,
+    "auprc": 0.7443745265435573,
+    "confusion_matrix": [
+      [
+        42,
+        5
+      ],
+      [
+        7,
+        12
+      ]
+    ]
+  },
+  "metrics_random_forest_baseline": {
+    "accuracy": 0.8787878787878788,
+    "precision": 0.7619047619047619,
+    "recall": 0.8421052631578947,
+    "f1_score": 0.8,
+    "roc_auc": 0.9014557670772676,
+    "auprc": 0.7216609685283304,
+    "confusion_matrix": [
+      [
+        42,
+        5
+      ],
+      [
+        3,
+        16
+      ]
+    ],
+    "cv_accuracy": 0.793,
+    "cv_roc_auc": 0.885
+  },
+  "strategy_benchmarks": [
+    {
+      "strategy": "catboost",
+      "label": "CatBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.82,
+      "cv_roc_auc": 0.8817,
+      "cv_f1": 0.6701,
+      "train_accuracy": 0.9061,
+      "overfit_gap": 0.0861,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8333333333333334,
+      "precision": 0.75,
+      "recall": 0.631578947368421,
+      "f1_score": 0.6857142857142857,
+      "roc_auc": 0.9104143337066071,
+      "auprc": 0.782416017909036,
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "strategy": "clinical_threshold_ensemble",
+      "label": "Ratios Cliniques + Seuil Calibr\u00e9 (Ensemble)",
+      "family": "Clinique",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8354,
+      "cv_roc_auc": 0.8873,
+      "cv_f1": 0.7142,
+      "train_accuracy": 0.8879,
+      "overfit_gap": 0.0525,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8181818181818182,
+      "precision": 0.7058823529411765,
+      "recall": 0.631578947368421,
+      "f1_score": 0.6666666666666666,
+      "roc_auc": 0.9092945128779395,
+      "auprc": 0.7443745265435573,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_stacking",
+      "label": "Classical Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7854,
+      "cv_roc_auc": 0.887,
+      "cv_f1": 0.676,
+      "train_accuracy": 0.8649,
+      "overfit_gap": 0.0795,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8787878787878788,
+      "precision": 0.7619047619047619,
+      "recall": 0.8421052631578947,
+      "f1_score": 0.8,
+      "roc_auc": 0.9070548712206048,
+      "auprc": 0.7303476459331741,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          3,
+          16
+        ]
+      ]
+    },
+    {
+      "strategy": "multi_level_stacking",
+      "label": "Multi-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8277,
+      "cv_roc_auc": 0.8848,
+      "cv_f1": 0.6887,
+      "train_accuracy": 0.887,
+      "overfit_gap": 0.0592,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8181818181818182,
+      "precision": 0.7058823529411765,
+      "recall": 0.631578947368421,
+      "f1_score": 0.6666666666666666,
+      "roc_auc": 0.9059350503919372,
+      "auprc": 0.7286012568187331,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "strategy": "two_level_stacking",
+      "label": "Two-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8007,
+      "cv_roc_auc": 0.885,
+      "cv_f1": 0.6844,
+      "train_accuracy": 0.8851,
+      "overfit_gap": 0.0843,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8636363636363636,
+      "precision": 0.75,
+      "recall": 0.7894736842105263,
+      "f1_score": 0.7692307692307693,
+      "roc_auc": 0.9025755879059351,
+      "auprc": 0.724171723167568,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          4,
+          15
+        ]
+      ]
+    },
+    {
+      "strategy": "random_forest",
+      "label": "Random Forest",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.793,
+      "cv_roc_auc": 0.885,
+      "cv_f1": 0.6729,
+      "train_accuracy": 0.8851,
+      "overfit_gap": 0.092,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8787878787878788,
+      "precision": 0.7619047619047619,
+      "recall": 0.8421052631578947,
+      "f1_score": 0.8,
+      "roc_auc": 0.9014557670772676,
+      "auprc": 0.7216609685283304,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          3,
+          16
+        ]
+      ]
+    },
+    {
+      "strategy": "extra_trees",
+      "label": "Extra Trees",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7933,
+      "cv_roc_auc": 0.8689,
+      "cv_f1": 0.6667,
+      "train_accuracy": 0.8908,
+      "overfit_gap": 0.0975,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8787878787878788,
+      "precision": 0.7619047619047619,
+      "recall": 0.8421052631578947,
+      "f1_score": 0.8,
+      "roc_auc": 0.9014557670772676,
+      "auprc": 0.7243503172384771,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          3,
+          16
+        ]
+      ]
+    },
+    {
+      "strategy": "soft_voting",
+      "label": "Soft Voting Hybride (LR + SVM + RF + XGB)",
+      "family": "Clinique",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8278,
+      "cv_roc_auc": 0.8837,
+      "cv_f1": 0.701,
+      "train_accuracy": 0.8908,
+      "overfit_gap": 0.063,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8484848484848485,
+      "precision": 0.7368421052631579,
+      "recall": 0.7368421052631579,
+      "f1_score": 0.7368421052631579,
+      "roc_auc": 0.8992161254199329,
+      "auprc": 0.7165863409934825,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          5,
+          14
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_boosting",
+      "label": "Classical Boosting (GB)",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.801,
+      "cv_roc_auc": 0.8778,
+      "cv_f1": 0.6324,
+      "train_accuracy": 0.9167,
+      "overfit_gap": 0.1157,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8333333333333334,
+      "precision": 0.75,
+      "recall": 0.631578947368421,
+      "f1_score": 0.6857142857142857,
+      "roc_auc": 0.896976483762598,
+      "auprc": 0.7653748662118596,
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "strategy": "adaboost",
+      "label": "AdaBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8276,
+      "cv_roc_auc": 0.894,
+      "cv_f1": 0.6852,
+      "train_accuracy": 0.8812,
+      "overfit_gap": 0.0536,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8181818181818182,
+      "precision": 0.7333333333333333,
+      "recall": 0.5789473684210527,
+      "f1_score": 0.6470588235294118,
+      "roc_auc": 0.8958566629339306,
+      "auprc": 0.7315652179673041,
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "strategy": "logitboost",
+      "label": "LogitBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8162,
+      "cv_roc_auc": 0.8754,
+      "cv_f1": 0.6469,
+      "train_accuracy": 0.8621,
+      "overfit_gap": 0.0459,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8333333333333334,
+      "precision": 0.7857142857142857,
+      "recall": 0.5789473684210527,
+      "f1_score": 0.6666666666666666,
+      "roc_auc": 0.8958566629339305,
+      "auprc": 0.7410924258060481,
+      "confusion_matrix": [
+        [
+          44,
+          3
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "strategy": "random_subspace",
+      "label": "Random Subspace",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8046,
+      "cv_roc_auc": 0.8637,
+      "cv_f1": 0.6828,
+      "train_accuracy": 0.8937,
+      "overfit_gap": 0.089,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8636363636363636,
+      "precision": 0.75,
+      "recall": 0.7894736842105263,
+      "f1_score": 0.7692307692307693,
+      "roc_auc": 0.8924972004479284,
+      "auprc": 0.6863413199373569,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          4,
+          15
+        ]
+      ]
+    },
+    {
+      "strategy": "xgboost",
+      "label": "XGBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8316,
+      "cv_roc_auc": 0.8883,
+      "cv_f1": 0.6851,
+      "train_accuracy": 0.8793,
+      "overfit_gap": 0.0477,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8181818181818182,
+      "precision": 0.7333333333333333,
+      "recall": 0.5789473684210527,
+      "f1_score": 0.6470588235294118,
+      "roc_auc": 0.889137737961926,
+      "auprc": 0.716337410077837,
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_bagging",
+      "label": "Classical Bagging",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.7933,
+      "cv_roc_auc": 0.8729,
+      "cv_f1": 0.6627,
+      "train_accuracy": 0.8831,
+      "overfit_gap": 0.0899,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8181818181818182,
+      "precision": 0.7058823529411765,
+      "recall": 0.631578947368421,
+      "f1_score": 0.6666666666666666,
+      "roc_auc": 0.8868980963045913,
+      "auprc": 0.6886001780750373,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "strategy": "dagging",
+      "label": "Dagging (Disjoint Folds)",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8123,
+      "cv_roc_auc": 0.8707,
+      "cv_f1": 0.6925,
+      "train_accuracy": 0.8381,
+      "overfit_gap": 0.0258,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8333333333333334,
+      "precision": 0.7222222222222222,
+      "recall": 0.6842105263157895,
+      "f1_score": 0.7027027027027027,
+      "roc_auc": 0.8868980963045912,
+      "auprc": 0.7187769897804748,
+      "confusion_matrix": [
+        [
+          42,
+          5
+        ],
+        [
+          6,
+          13
+        ]
+      ]
+    },
+    {
+      "strategy": "lightgbm",
+      "label": "LightGBM",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.8164,
+      "cv_roc_auc": 0.8886,
+      "cv_f1": 0.6634,
+      "train_accuracy": 0.8736,
+      "overfit_gap": 0.0572,
+      "decision_threshold": 0.5,
+      "accuracy": 0.8181818181818182,
+      "precision": 0.7333333333333333,
+      "recall": 0.5789473684210527,
+      "f1_score": 0.6470588235294118,
+      "roc_auc": 0.883538633818589,
+      "auprc": 0.7054981839973036,
+      "confusion_matrix": [
+        [
+          43,
+          4
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "strategy": "decision_tree",
+      "label": "Decision Tree (Base)",
+      "family": "Bagging",
+      "is_ensemble": false,
+      "cv_accuracy": 0.7742,
+      "cv_roc_auc": 0.8331,
+      "cv_f1": 0.6665,
+      "train_accuracy": 0.8506,
+      "overfit_gap": 0.0764,
+      "decision_threshold": 0.5,
+      "accuracy": 0.803030303030303,
+      "precision": 0.6363636363636364,
+      "recall": 0.7368421052631579,
+      "f1_score": 0.6829268292682927,
+      "roc_auc": 0.8729003359462486,
+      "auprc": 0.720215673073074,
+      "confusion_matrix": [
+        [
+          39,
+          8
+        ],
+        [
+          5,
+          14
+        ]
+      ]
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "Age",
+      "weight": 38.3
+    },
+    {
+      "feature": "RegularMedicine",
+      "weight": 25.9
+    },
+    {
+      "feature": "Family_Diabetes",
+      "weight": 9.4
+    },
+    {
+      "feature": "SoundSleep",
+      "weight": 5.6
+    },
+    {
+      "feature": "BPLevel",
+      "weight": 4.1
+    },
+    {
+      "feature": "Stress",
+      "weight": 3.1
+    },
+    {
+      "feature": "Gender",
+      "weight": 2.4
+    },
+    {
+      "feature": "PhysicallyActive",
+      "weight": 2.2
+    },
+    {
+      "feature": "Sleep",
+      "weight": 2.0
+    },
+    {
+      "feature": "JunkFood",
+      "weight": 1.6
+    },
+    {
+      "feature": "Pregancies",
+      "weight": 1.4
+    },
+    {
+      "feature": "Alcohol",
+      "weight": 1.0
+    },
+    {
+      "feature": "BMI",
+      "weight": 0.9
+    },
+    {
+      "feature": "UriationFreq",
+      "weight": 0.8
+    },
+    {
+      "feature": "Smoking",
+      "weight": 0.7
+    },
+    {
+      "feature": "Pdiabetes",
+      "weight": 0.5
+    },
+    {
+      "feature": "highBP",
+      "weight": 0.0
+    }
+  ]
+}

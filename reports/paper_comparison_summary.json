@@ -1,0 +1,191 @@
+{
+  "diseases": [
+    "diabetes",
+    "heart",
+    "kidney",
+    "liver",
+    "skin"
+  ],
+  "variants": [
+    {
+      "strategy": "classical_stacking",
+      "label": "Classical Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "rpi_accuracy": 5.79,
+      "rpi_precision": 8.67,
+      "rpi_recall": 22.61,
+      "rpi_f1_score": 14.9,
+      "rpi_roc_auc": 6.71,
+      "rpi_auprc": 7.72
+    },
+    {
+      "strategy": "multi_level_stacking",
+      "label": "Multi-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "rpi_accuracy": 6.46,
+      "rpi_precision": 6.87,
+      "rpi_recall": 18.3,
+      "rpi_f1_score": 12.84,
+      "rpi_roc_auc": 6.68,
+      "rpi_auprc": 7.65
+    },
+    {
+      "strategy": "catboost",
+      "label": "CatBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "rpi_accuracy": 5.94,
+      "rpi_precision": 7.63,
+      "rpi_recall": 14.14,
+      "rpi_f1_score": 9.19,
+      "rpi_roc_auc": 6.34,
+      "rpi_auprc": 7.79
+    },
+    {
+      "strategy": "two_level_stacking",
+      "label": "Two-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "rpi_accuracy": 5.16,
+      "rpi_precision": 8.22,
+      "rpi_recall": 20.44,
+      "rpi_f1_score": 13.83,
+      "rpi_roc_auc": 6.18,
+      "rpi_auprc": 7.03
+    },
+    {
+      "strategy": "extra_trees",
+      "label": "Extra Trees",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "rpi_accuracy": 3.58,
+      "rpi_precision": 7.75,
+      "rpi_recall": 21.32,
+      "rpi_f1_score": 13.02,
+      "rpi_roc_auc": 6.11,
+      "rpi_auprc": 6.76
+    },
+    {
+      "strategy": "random_subspace",
+      "label": "Random Subspace",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "rpi_accuracy": 4.69,
+      "rpi_precision": 7.89,
+      "rpi_recall": 20.9,
+      "rpi_f1_score": 13.55,
+      "rpi_roc_auc": 6.1,
+      "rpi_auprc": 5.9
+    },
+    {
+      "strategy": "random_forest",
+      "label": "Random Forest",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "rpi_accuracy": 5.79,
+      "rpi_precision": 8.32,
+      "rpi_recall": 22.39,
+      "rpi_f1_score": 14.93,
+      "rpi_roc_auc": 5.9,
+      "rpi_auprc": 6.65
+    },
+    {
+      "strategy": "logitboost",
+      "label": "LogitBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "rpi_accuracy": 6.36,
+      "rpi_precision": 8.38,
+      "rpi_recall": 9.46,
+      "rpi_f1_score": 4.33,
+      "rpi_roc_auc": 5.49,
+      "rpi_auprc": 5.51
+    },
+    {
+      "strategy": "xgboost",
+      "label": "XGBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "rpi_accuracy": 5.83,
+      "rpi_precision": 7.21,
+      "rpi_recall": 13.77,
+      "rpi_f1_score": 9.71,
+      "rpi_roc_auc": 5.32,
+      "rpi_auprc": 6.46
+    },
+    {
+      "strategy": "adaboost",
+      "label": "AdaBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "rpi_accuracy": 4.47,
+      "rpi_precision": 4.86,
+      "rpi_recall": 11.36,
+      "rpi_f1_score": 7.06,
+      "rpi_roc_auc": 5.23,
+      "rpi_auprc": 5.09
+    },
+    {
+      "strategy": "lightgbm",
+      "label": "LightGBM",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "rpi_accuracy": 6.08,
+      "rpi_precision": 8.37,
+      "rpi_recall": 14.08,
+      "rpi_f1_score": 10.61,
+      "rpi_roc_auc": 5.02,
+      "rpi_auprc": 6.13
+    },
+    {
+      "strategy": "classical_bagging",
+      "label": "Classical Bagging",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "rpi_accuracy": 3.38,
+      "rpi_precision": 5.03,
+      "rpi_recall": 18.42,
+      "rpi_f1_score": 11.33,
+      "rpi_roc_auc": 4.85,
+      "rpi_auprc": 5.1
+    },
+    {
+      "strategy": "classical_boosting",
+      "label": "Classical Boosting (GB)",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "rpi_accuracy": 4.83,
+      "rpi_precision": 7.62,
+      "rpi_recall": 11.22,
+      "rpi_f1_score": 8.03,
+      "rpi_roc_auc": 4.46,
+      "rpi_auprc": 6.62
+    },
+    {
+      "strategy": "decision_tree",
+      "label": "Decision Tree (Base)",
+      "family": "Bagging",
+      "is_ensemble": false,
+      "rpi_accuracy": 3.09,
+      "rpi_precision": 4.82,
+      "rpi_recall": 20.4,
+      "rpi_f1_score": 11.51,
+      "rpi_roc_auc": 2.44,
+      "rpi_auprc": 2.0
+    },
+    {
+      "strategy": "dagging",
+      "label": "Dagging (Disjoint Folds)",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "rpi_accuracy": 3.12,
+      "rpi_precision": 5.55,
+      "rpi_recall": 17.75,
+      "rpi_f1_score": 11.46,
+      "rpi_roc_auc": 2.23,
+      "rpi_auprc": 4.0
+    }
+  ]
+}

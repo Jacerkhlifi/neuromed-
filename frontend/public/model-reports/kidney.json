@@ -1,0 +1,613 @@
+{
+  "disease": "kidney",
+  "label": "Maladie r\u00e9nale",
+  "selected_strategy": "kidney_regularized",
+  "selected_strategy_label": "R\u00e9gularisation Anti-Overfit (SelectK + Shallow Stack)",
+  "decision_threshold": 0.5,
+  "dataset_rows_after_cleaning": 400,
+  "train_rows": 320,
+  "test_rows": 80,
+  "paper_models_count": 15,
+  "paper_ensembles_count": 14,
+  "class_balance": {
+    "0": 150,
+    "1": 250
+  },
+  "best_parameters": {
+    "strategy": "kidney_regularized",
+    "decision_threshold": 0.5,
+    "cv_accuracy": 0.9625,
+    "train_accuracy": 0.966,
+    "overfit_gap": 0.0035
+  },
+  "cv_accuracy": 0.9625,
+  "cv_roc_auc": 0.9943,
+  "train_accuracy": 0.966,
+  "overfit_gap": 0.0035,
+  "metrics_stacking": {
+    "accuracy": 0.9375,
+    "precision": 0.9787234042553191,
+    "recall": 0.92,
+    "f1_score": 0.9484536082474226,
+    "roc_auc": 0.9900000000000001,
+    "auprc": 0.9938026995012474,
+    "confusion_matrix": [
+      [
+        29,
+        1
+      ],
+      [
+        4,
+        46
+      ]
+    ]
+  },
+  "metrics_random_forest_baseline": {
+    "accuracy": 0.925,
+    "precision": 0.9782608695652174,
+    "recall": 0.9,
+    "f1_score": 0.9375,
+    "roc_auc": 0.994,
+    "auprc": 0.9956934762245635,
+    "confusion_matrix": [
+      [
+        29,
+        1
+      ],
+      [
+        5,
+        45
+      ]
+    ],
+    "cv_accuracy": 0.9516,
+    "cv_roc_auc": 0.9936
+  },
+  "strategy_benchmarks": [
+    {
+      "strategy": "logitboost",
+      "label": "LogitBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9484,
+      "cv_roc_auc": 0.993,
+      "cv_f1": 0.9586,
+      "train_accuracy": 0.9625,
+      "overfit_gap": 0.0141,
+      "decision_threshold": 0.5,
+      "accuracy": 0.95,
+      "precision": 0.9791666666666666,
+      "recall": 0.94,
+      "f1_score": 0.9591836734693877,
+      "roc_auc": 0.9973333333333334,
+      "auprc": 0.998383013205282,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          3,
+          47
+        ]
+      ]
+    },
+    {
+      "strategy": "extra_trees",
+      "label": "Extra Trees",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9094,
+      "cv_roc_auc": 0.9993,
+      "cv_f1": 0.9212,
+      "train_accuracy": 0.9191,
+      "overfit_gap": 0.0098,
+      "decision_threshold": 0.5,
+      "accuracy": 0.9125,
+      "precision": 1.0,
+      "recall": 0.86,
+      "f1_score": 0.9247311827956989,
+      "roc_auc": 0.9973333333333333,
+      "auprc": 0.998014442700157,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          7,
+          43
+        ]
+      ]
+    },
+    {
+      "strategy": "adaboost",
+      "label": "AdaBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9672,
+      "cv_roc_auc": 0.9957,
+      "cv_f1": 0.9735,
+      "train_accuracy": 0.9684,
+      "overfit_gap": 0.0012,
+      "decision_threshold": 0.5,
+      "accuracy": 0.9375,
+      "precision": 0.9787234042553191,
+      "recall": 0.92,
+      "f1_score": 0.9484536082474226,
+      "roc_auc": 0.996,
+      "auprc": 0.9970879160729973,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          4,
+          46
+        ]
+      ]
+    },
+    {
+      "strategy": "catboost",
+      "label": "CatBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9484,
+      "cv_roc_auc": 0.9922,
+      "cv_f1": 0.9583,
+      "train_accuracy": 0.9563,
+      "overfit_gap": 0.0078,
+      "decision_threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.9782608695652174,
+      "recall": 0.9,
+      "f1_score": 0.9375,
+      "roc_auc": 0.9953333333333334,
+      "auprc": 0.9970782542372485,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "strategy": "two_level_stacking",
+      "label": "Two-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.95,
+      "cv_roc_auc": 0.9935,
+      "cv_f1": 0.959,
+      "train_accuracy": 0.957,
+      "overfit_gap": 0.007,
+      "decision_threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.9782608695652174,
+      "recall": 0.9,
+      "f1_score": 0.9375,
+      "roc_auc": 0.9946666666666667,
+      "auprc": 0.9962567358863184,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "strategy": "multi_level_stacking",
+      "label": "Multi-Level Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9797,
+      "cv_roc_auc": 0.998,
+      "cv_f1": 0.9838,
+      "train_accuracy": 0.9859,
+      "overfit_gap": 0.0062,
+      "decision_threshold": 0.5,
+      "accuracy": 0.975,
+      "precision": 0.98,
+      "recall": 0.98,
+      "f1_score": 0.98,
+      "roc_auc": 0.994,
+      "auprc": 0.9958938911838511,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          1,
+          49
+        ]
+      ]
+    },
+    {
+      "strategy": "random_forest",
+      "label": "Random Forest",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9516,
+      "cv_roc_auc": 0.9936,
+      "cv_f1": 0.9604,
+      "train_accuracy": 0.9574,
+      "overfit_gap": 0.0059,
+      "decision_threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.9782608695652174,
+      "recall": 0.9,
+      "f1_score": 0.9375,
+      "roc_auc": 0.994,
+      "auprc": 0.9956934762245635,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_bagging",
+      "label": "Classical Bagging",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9406,
+      "cv_roc_auc": 0.9861,
+      "cv_f1": 0.9512,
+      "train_accuracy": 0.9402,
+      "overfit_gap": -0.0004,
+      "decision_threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.9782608695652174,
+      "recall": 0.9,
+      "f1_score": 0.9375,
+      "roc_auc": 0.9930000000000001,
+      "auprc": 0.9944284530580355,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_stacking",
+      "label": "Classical Stacking",
+      "family": "Stacking",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9688,
+      "cv_roc_auc": 0.9977,
+      "cv_f1": 0.9746,
+      "train_accuracy": 0.9727,
+      "overfit_gap": 0.0039,
+      "decision_threshold": 0.5,
+      "accuracy": 0.9375,
+      "precision": 0.9787234042553191,
+      "recall": 0.92,
+      "f1_score": 0.9484536082474226,
+      "roc_auc": 0.9926666666666667,
+      "auprc": 0.9952077848373673,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          4,
+          46
+        ]
+      ]
+    },
+    {
+      "strategy": "lightgbm",
+      "label": "LightGBM",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9203,
+      "cv_roc_auc": 0.9836,
+      "cv_f1": 0.9362,
+      "train_accuracy": 0.9375,
+      "overfit_gap": 0.0172,
+      "decision_threshold": 0.5,
+      "accuracy": 0.9375,
+      "precision": 0.9787234042553191,
+      "recall": 0.92,
+      "f1_score": 0.9484536082474226,
+      "roc_auc": 0.9916666666666667,
+      "auprc": 0.994529177660773,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          4,
+          46
+        ]
+      ]
+    },
+    {
+      "strategy": "kidney_regularized",
+      "label": "R\u00e9gularisation Anti-Overfit (SelectK + Shallow Stack)",
+      "family": "Clinique Anti-Overfit",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9625,
+      "cv_roc_auc": 0.9943,
+      "cv_f1": 0.9697,
+      "train_accuracy": 0.966,
+      "overfit_gap": 0.0035,
+      "decision_threshold": 0.5,
+      "accuracy": 0.9375,
+      "precision": 0.9787234042553191,
+      "recall": 0.92,
+      "f1_score": 0.9484536082474226,
+      "roc_auc": 0.9900000000000001,
+      "auprc": 0.9938026995012474,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          4,
+          46
+        ]
+      ]
+    },
+    {
+      "strategy": "random_subspace",
+      "label": "Random Subspace",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9563,
+      "cv_roc_auc": 0.9932,
+      "cv_f1": 0.9642,
+      "train_accuracy": 0.9555,
+      "overfit_gap": -0.0008,
+      "decision_threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.9782608695652174,
+      "recall": 0.9,
+      "f1_score": 0.9375,
+      "roc_auc": 0.986,
+      "auprc": 0.9921863201909027,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "strategy": "xgboost",
+      "label": "XGBoost",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.65,
+      "cv_roc_auc": 0.983,
+      "cv_f1": 0.7832,
+      "train_accuracy": 0.6465,
+      "overfit_gap": -0.0035,
+      "decision_threshold": 0.5,
+      "accuracy": 0.9625,
+      "precision": 0.9607843137254902,
+      "recall": 0.98,
+      "f1_score": 0.9702970297029703,
+      "roc_auc": 0.9850000000000001,
+      "auprc": 0.9904435061840341,
+      "confusion_matrix": [
+        [
+          28,
+          2
+        ],
+        [
+          1,
+          49
+        ]
+      ]
+    },
+    {
+      "strategy": "classical_boosting",
+      "label": "Classical Boosting (GB)",
+      "family": "Boosting",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9359,
+      "cv_roc_auc": 0.9782,
+      "cv_f1": 0.9483,
+      "train_accuracy": 0.9437,
+      "overfit_gap": 0.0078,
+      "decision_threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.9782608695652174,
+      "recall": 0.9,
+      "f1_score": 0.9375,
+      "roc_auc": 0.9736666666666667,
+      "auprc": 0.984543003956094,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "strategy": "dagging",
+      "label": "Dagging (Disjoint Folds)",
+      "family": "Bagging",
+      "is_ensemble": true,
+      "cv_accuracy": 0.9234,
+      "cv_roc_auc": 0.9581,
+      "cv_f1": 0.9369,
+      "train_accuracy": 0.9313,
+      "overfit_gap": 0.0078,
+      "decision_threshold": 0.5,
+      "accuracy": 0.925,
+      "precision": 0.9782608695652174,
+      "recall": 0.9,
+      "f1_score": 0.9375,
+      "roc_auc": 0.9440000000000001,
+      "auprc": 0.9650522974946635,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "strategy": "decision_tree",
+      "label": "Decision Tree (Base)",
+      "family": "Bagging",
+      "is_ensemble": false,
+      "cv_accuracy": 0.9141,
+      "cv_roc_auc": 0.9507,
+      "cv_f1": 0.9293,
+      "train_accuracy": 0.925,
+      "overfit_gap": 0.0109,
+      "decision_threshold": 0.5,
+      "accuracy": 0.9125,
+      "precision": 0.9777777777777777,
+      "recall": 0.88,
+      "f1_score": 0.9263157894736842,
+      "roc_auc": 0.9296666666666666,
+      "auprc": 0.9541477987421384,
+      "confusion_matrix": [
+        [
+          29,
+          1
+        ],
+        [
+          6,
+          44
+        ]
+      ]
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "hemo",
+      "weight": 56.9
+    },
+    {
+      "feature": "sg",
+      "weight": 34.9
+    },
+    {
+      "feature": "pcv",
+      "weight": 5.2
+    },
+    {
+      "feature": "htn",
+      "weight": 2.6
+    },
+    {
+      "feature": "dm",
+      "weight": 0.4
+    },
+    {
+      "feature": "age",
+      "weight": 0.0
+    },
+    {
+      "feature": "bp",
+      "weight": 0.0
+    },
+    {
+      "feature": "al",
+      "weight": 0.0
+    },
+    {
+      "feature": "su",
+      "weight": 0.0
+    },
+    {
+      "feature": "rbc",
+      "weight": 0.0
+    },
+    {
+      "feature": "pc",
+      "weight": 0.0
+    },
+    {
+      "feature": "pcc",
+      "weight": 0.0
+    },
+    {
+      "feature": "ba",
+      "weight": 0.0
+    },
+    {
+      "feature": "bgr",
+      "weight": 0.0
+    },
+    {
+      "feature": "bu",
+      "weight": 0.0
+    },
+    {
+      "feature": "sc",
+      "weight": 0.0
+    },
+    {
+      "feature": "sod",
+      "weight": 0.0
+    },
+    {
+      "feature": "pot",
+      "weight": 0.0
+    },
+    {
+      "feature": "wc",
+      "weight": 0.0
+    },
+    {
+      "feature": "rc",
+      "weight": 0.0
+    },
+    {
+      "feature": "cad",
+      "weight": 0.0
+    },
+    {
+      "feature": "appet",
+      "weight": 0.0
+    },
+    {
+      "feature": "pe",
+      "weight": 0.0
+    },
+    {
+      "feature": "ane",
+      "weight": 0.0
+    }
+  ]
+}
